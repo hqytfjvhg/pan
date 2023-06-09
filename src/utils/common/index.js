@@ -7,6 +7,7 @@
 import {getToken} from '@/utils/cookie'
 
 let panUtil = {
+    COMMON_SEPARATOR: '__,__',
     fileStatus: {
         PARSING: {
             code: 1,
@@ -132,7 +133,7 @@ let panUtil = {
         return tagStr
     },
     getPreviewUrl(fileId) {
-        return 'http://127.0.0.1:8080/file/preview?fileId=' + this.handleId(fileId) + '&authorization=' + getToken()
+        return this.getUrlPrefix() + '/file/preview?fileId=' + this.handleId(fileId) + '&authorization=' + getToken()
     },
     getUrlPrefix() {
         return 'http://127.0.0.1:8080'
@@ -153,7 +154,7 @@ let panUtil = {
         window.location.href = '/'
     },
     handleId(id) {
-        return id.replace(/\+/g, '%2B').replace(/\//g, '%2F')
+        return encodeURIComponent(id)
     }
 }
 

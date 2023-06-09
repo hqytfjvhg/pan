@@ -52,6 +52,7 @@ import {reactive, ref} from 'vue'
 import {useFileStore} from '@/stores/file'
 import {storeToRefs} from 'pinia'
 import {ElMessage} from 'element-plus'
+import panUtil from '@/utils/common'
 
 const renameDialogVisible = ref(false)
 const loading = ref(false)
@@ -106,7 +107,7 @@ const doRenameFile = async () => {
         if (valid) {
             loading.value = true
             fileService.update({
-                fileId: renameForm.fileId,
+                fileId: panUtil.handleId(renameForm.fileId),
                 newFilename: renameForm.filename
             }, res => {
                 loading.value = false

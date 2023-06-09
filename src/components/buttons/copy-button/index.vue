@@ -55,6 +55,7 @@ const props = defineProps({
 })
 
 import fileService from '@/api/file'
+import panUtil from '@/utils/common'
 import {ref} from 'vue'
 import {useFileStore} from '@/stores/file'
 import {storeToRefs} from 'pinia'
@@ -94,12 +95,12 @@ const doCopyFile = (targetParentId) => {
         fileIds = props.item.fileId
     } else {
         let fileIdArr = new Array()
-        multipleSelection.value.forEach(item => fileIdArr.push(item.fileId))
-        fileIds = fileIdArr.join('__,__')
+        multipleSelection.value.forEach(item => fileIdArr.push(panUtil.handleId(item.fileId)))
+        fileIds = fileIdArr.join(panUtil.COMMON_SEPARATOR)
     }
     fileService.copy({
         fileIds: fileIds,
-        targetParentId: targetParentId
+        targetParentId: panUtil.handleId(targetParentId)
     }, res => {
         loading.value = false
         treeDialogVisible.value = false

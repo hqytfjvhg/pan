@@ -32,7 +32,7 @@ const {multipleSelection} = storeToRefs(fileStore)
 const loading = ref(false)
 
 const doDownload = (item) => {
-    let url = panUtil.getUrlPrefix() + '/file/download?fileId=' + item.fileId.replace(/\+/g, '%2B') + '&authorization=' + getToken(),
+    let url = panUtil.getUrlPrefix() + '/file/download?fileId=' + panUtil.handleId(item.fileId) + '&authorization=' + getToken(),
         filename = item.filename,
         link = document.createElement('a')
     link.style.display = 'none'

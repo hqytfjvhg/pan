@@ -481,7 +481,7 @@ const goInFolder = (row) => {
 
 const reloadTableData = (parentId) => {
     shareService.getShareFiles({
-        parentId: parentId
+        parentId: panUtil.handleId(parentId)
     }, res => {
         if (res.code === 0) {
             tableData.value = res.data
@@ -550,7 +550,7 @@ const doDownload = (item) => {
                 shareId: getShareId()
             }, res => {
                 if (res.code === 0) {
-                    let url = panUtil.getUrlPrefix() + '/share/file/download?fileId=' + item.fileId.replace(/\+/g, '%2B') + '&shareToken=' + getShareToken() + '&authorization=' + getToken(),
+                    let url = panUtil.getUrlPrefix() + '/share/file/download?fileId=' + panUtil.handleId(item.fileId) + '&shareToken=' + getShareToken() + '&authorization=' + getToken(),
                         filename = item.filename,
                         link = document.createElement('a')
                     link.style.display = 'none'
@@ -613,17 +613,17 @@ const saveFiles = (newItem) => {
 const doSaveFiles = (targetParentId) => {
     let fileIds = ''
     if (item.value) {
-        fileIds = item.value.fileId
+        fileIds = panUtil.handleId(item.value.fileId)
     } else {
         let fileIdArr = new Array()
         multipleSelection.value.forEach(item => {
-            fileIdArr.push(item.fileId)
+            fileIdArr.push(panUtil.handleId(item.fileId))
         })
-        fileIds = fileIdArr.join('__,__')
+        fileIds = fileIdArr.join(panUtil.COMMON_SEPARATOR)
     }
     shareService.saveShareFiles({
         fileIds: fileIds,
-        targetParentId: targetParentId
+        targetParentId: panUtil.handleId(targetParentId)
     }, res => {
         if (res.code === 0) {
             ElMessage.success('保存成功')

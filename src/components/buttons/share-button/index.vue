@@ -89,6 +89,7 @@ import {useFileStore} from '@/stores/file'
 import {storeToRefs} from 'pinia'
 import shareService from '@/api/share'
 import useClipboard from 'vue-clipboard3'
+import panUtil from '@/utils/common'
 
 const {toClipboard} = useClipboard()
 
@@ -150,17 +151,17 @@ const doShareFile = async () => {
             let shareFileIdArr = new Array()
             loading.value = true
             if (props.item) {
-                shareFileIdArr.push(props.item.fileId)
+                shareFileIdArr.push(panUtil.handleId(props.item.fileId))
             } else {
                 multipleSelection.value.forEach(item => {
-                    shareFileIdArr.push(item.fileId)
+                    shareFileIdArr.push(panUtil.handleId(item.fileId))
                 })
             }
             shareService.createShare({
                 shareName: shareFileForm.shareName,
                 shareType: parseInt(shareFileForm.shareType),
                 shareDayType: parseInt(shareFileForm.shareDayType),
-                shareFileIds: shareFileIdArr.join('__,__')
+                shareFileIds: shareFileIdArr.join(panUtil.COMMON_SEPARATOR)
             }, res => {
                 loading.value = false
                 shareTitle.value = '恭喜你！分享成功！'

@@ -120,7 +120,7 @@ const hiddenOperation = (row, column, cell, event) => {
 
 const goInFolder = (fileId) => {
     fileService.getBreadcrumbs({
-        fileId: fileId
+        fileId: panUtil.handleId(fileId)
     }, res => {
         fileStore.setSearchFlag(false)
         breadcrumbStore.clear()
@@ -209,7 +209,7 @@ const getFileFontElement = (type) => {
 const clickFilename = (row) => {
     switch (row.fileType) {
         case 0:
-            goInFolder(panUtil.handleId(row.fileId))
+            goInFolder(row.fileId)
             break
         case 3:
         case 4:

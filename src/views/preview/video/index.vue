@@ -56,7 +56,7 @@ const renderVideoList = (dataList) => {
         if (item.filename.length > 15) {
             item.filename = item.filename.substring(0, 16) + '...'
         }
-        if (item.fileId === route.params.fileId) {
+        if (panUtil.handleId(item.fileId) === route.params.fileId) {
             videoName.value = item.filename
             videoShowPath.value = panUtil.getPreviewUrl(item.fileId)
         }
@@ -102,7 +102,7 @@ const listenVideoPlayer = () => {
 
 const init = () => {
     fileService.list({
-        parentId: route.params.parentId,
+        parentId: panUtil.handleId(route.params.parentId),
         fileTypes: '9'
     }, function (res) {
         if (res.code === 0) {

@@ -59,6 +59,7 @@ import {ref} from 'vue'
 import {useFileStore} from '@/stores/file'
 import {storeToRefs} from 'pinia'
 import {ElMessage} from 'element-plus'
+import panUtil from '@/utils/common'
 
 const fileStore = useFileStore()
 const {multipleSelection} = storeToRefs(fileStore)
@@ -91,15 +92,15 @@ const treeData = ref([])
 const doTransferFile = (targetParentId) => {
     let fileIds = ''
     if (props.item) {
-        fileIds = props.item.fileId
+        fileIds = panUtil.handleId(props.item.fileId)
     } else {
         let fileIdArr = new Array()
-        multipleSelection.value.forEach(item => fileIdArr.push(item.fileId))
-        fileIds = fileIdArr.join('__,__')
+        multipleSelection.value.forEach(item => fileIdArr.push(panUtil.handleId(item.fileId)))
+        fileIds = fileIdArr.join(panUtil.COMMON_SEPARATOR)
     }
     fileService.transfer({
         fileIds: fileIds,
-        targetParentId: targetParentId
+        targetParentId: panUtil.handleId(targetParentId)
     }, res => {
         loading.value = false
         treeDialogVisible.value = false

@@ -22,6 +22,7 @@ import fileService from '@/api/file'
 import {useFileStore} from '@/stores/file'
 import {storeToRefs} from 'pinia'
 import {ElMessage, ElMessageBox} from 'element-plus'
+import panUtil from '@/utils/common'
 
 const fileStore = useFileStore()
 const {multipleSelection} = storeToRefs(fileStore)
@@ -45,13 +46,13 @@ const doDeleteFile = (fileIds) => {
 
 const deleteFile = () => {
     if (props.item) {
-        doDeleteFile(props.item.fileId)
+        doDeleteFile(panUtil.handleId(props.item.fileId))
         return
     }
     if (multipleSelection.value && multipleSelection.value.length > 0) {
         let fileIdArr = new Array()
-        multipleSelection.value.forEach(item => fileIdArr.push(item.fileId))
-        doDeleteFile(fileIdArr.join('__,__'))
+        multipleSelection.value.forEach(item => fileIdArr.push(panUtil.handleId(item.fileId)))
+        doDeleteFile(fileIdArr.join(panUtil.COMMON_SEPARATOR))
         return
     }
     ElMessage.error('请选择要删除的文件')

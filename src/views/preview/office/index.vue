@@ -19,7 +19,7 @@ const route = useRoute()
 
 const init = () => {
     let fileId = route.params.fileId
-    showPath.value = 'https://view.officeapps.live.com/op/view.aspx?src=' + escape(panUtil.getPreviewUrl(fileId))
+    showPath.value = 'https://view.officeapps.live.com/op/view.aspx?src=' + encodeURIComponent(panUtil.getPreviewUrl(fileId))
 }
 
 onMounted(() => {

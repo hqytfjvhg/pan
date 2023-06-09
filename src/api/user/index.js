@@ -79,7 +79,7 @@ let userService = {
     },
     infoWithoutPageJump(resolve) {
         simpleHttp({
-            url: '/user',
+            url: '/user/',
             params: {},
             method: 'get'
         }).then(res => resolve(res))

@@ -59,7 +59,7 @@ const renderMusicList = (dataList) => {
         if (item.filename.length > 15) {
             item.filename = item.filename.substring(0, 16) + '...'
         }
-        if (item.fileId === route.params.fileId) {
+        if (panUtil.handleId(item.fileId) === route.params.fileId) {
             musicName.value = item.filename
             musicShowPath.value = panUtil.getPreviewUrl(item.fileId)
         }
@@ -105,7 +105,7 @@ const listenMusicPlayer = () => {
 
 const init = () => {
     fileService.list({
-        parentId: route.params.parentId,
+        parentId: panUtil.handleId(route.params.parentId),
         fileTypes: '8'
     }, res => {
         if (res.code === 0) {

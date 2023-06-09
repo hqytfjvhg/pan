@@ -48,6 +48,7 @@ const props = defineProps({
 })
 
 import fileService from '@/api/file'
+import panUtil from '@/utils/common'
 import {reactive, ref} from 'vue'
 import {useFileStore} from '@/stores/file'
 import {storeToRefs} from 'pinia'
@@ -79,7 +80,7 @@ const doCreateFolder = async () => {
         if (valid) {
             loading.value = true
             fileService.createFolder({
-                parentId: paramParentId.value,
+                parentId: panUtil.handleId(paramParentId.value),
                 folderName: createFolderForm.folderName
             }, res => {
                 loading.value = false
