@@ -175,7 +175,7 @@ const resetPassword = () => {
         loading.value = true
         userService.resetPassword({
             username: username.value,
-            newPassword: newPassword.value,
+            password: newPassword.value,
             token: token.value
         }, () => {
             loading.value = false

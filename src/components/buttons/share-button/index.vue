@@ -151,10 +151,10 @@ const doShareFile = async () => {
             let shareFileIdArr = new Array()
             loading.value = true
             if (props.item) {
-                shareFileIdArr.push(panUtil.handleId(props.item.fileId))
+                shareFileIdArr.push(props.item.fileId)
             } else {
                 multipleSelection.value.forEach(item => {
-                    shareFileIdArr.push(panUtil.handleId(item.fileId))
+                    shareFileIdArr.push(item.fileId)
                 })
             }
             shareService.createShare({

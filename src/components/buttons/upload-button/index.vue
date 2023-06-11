@@ -77,7 +77,7 @@ const fileOptions = {
     fileParameterName: 'file',
     query: function (file, chunk) {
         return {
-            parentId: panUtil.handleId(paramParentId.value)
+            parentId: paramParentId.value
         }
     },
     headers: {
@@ -147,7 +147,7 @@ const filesAdded = (files, fileList, event) => {
                 fileService.secUpload({
                     filename: f.name,
                     identifier: md5,
-                    parentId: panUtil.handleId(paramParentId.value)
+                    parentId: paramParentId.value
                 }, res => {
                     if (res.code === 0) {
                         ElMessage.success('文件：' + f.name + ' 上传完成')
@@ -222,7 +222,7 @@ const doMerge = (file) => {
     fileService.merge({
         filename: uploadTaskItem.filename,
         identifier: uploadTaskItem.target.uniqueIdentifier,
-        parentId: panUtil.handleId(uploadTaskItem.parentId),
+        parentId: uploadTaskItem.parentId,
         totalSize: uploadTaskItem.target.size
     }, res => {
         ElMessage.success('文件：' + file.name + ' 上传完成')

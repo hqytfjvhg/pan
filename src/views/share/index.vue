@@ -337,7 +337,7 @@ const refreshShareInfo = (data) => {
     } else {
         shareExpireDate.value = data.shareEndTime
     }
-    tableData.value = data.rPanUserFileVOList
+    tableData.value = data.rpanUserFileVOList
 }
 
 const getShareId = () => {
@@ -481,7 +481,7 @@ const goInFolder = (row) => {
 
 const reloadTableData = (parentId) => {
     shareService.getShareFiles({
-        parentId: panUtil.handleId(parentId)
+        parentId: parentId
     }, res => {
         if (res.code === 0) {
             tableData.value = res.data
@@ -613,17 +613,17 @@ const saveFiles = (newItem) => {
 const doSaveFiles = (targetParentId) => {
     let fileIds = ''
     if (item.value) {
-        fileIds = panUtil.handleId(item.value.fileId)
+        fileIds = item.value.fileId
     } else {
         let fileIdArr = new Array()
         multipleSelection.value.forEach(item => {
-            fileIdArr.push(panUtil.handleId(item.fileId))
+            fileIdArr.push(item.fileId)
         })
         fileIds = fileIdArr.join(panUtil.COMMON_SEPARATOR)
     }
     shareService.saveShareFiles({
         fileIds: fileIds,
-        targetParentId: panUtil.handleId(targetParentId)
+        targetParentId: targetParentId
     }, res => {
         if (res.code === 0) {
             ElMessage.success('保存成功')

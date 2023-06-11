@@ -88,7 +88,7 @@ export const useFileStore = defineStore('file', () => {
             })
         } else {
             fileService.list({
-                parentId: panUtil.handleId(parentId.value),
+                parentId: parentId.value,
                 fileTypes: fileTypes.value
             }, res => {
                 setTableLoading(false)

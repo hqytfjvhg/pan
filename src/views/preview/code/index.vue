@@ -23,7 +23,7 @@ const route = useRoute()
 
 const renderCode = (fileId, filename) => {
     axios.get(panUtil.getPreviewUrl(fileId)).then(res => {
-        if (res.code === 200) {
+        if (res.status === 200) {
             codeContent.value = res.data
             layui.use('code', function () {
                 layui.code({

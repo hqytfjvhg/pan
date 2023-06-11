@@ -136,7 +136,7 @@ let panUtil = {
         return this.getUrlPrefix() + '/file/preview?fileId=' + this.handleId(fileId) + '&authorization=' + getToken()
     },
     getUrlPrefix() {
-        return 'http://127.0.0.1:8080'
+        return 'http://127.0.0.1:8082'
     },
     getChunkSize() {
         if (this.getChunkUploadSwitch()) {

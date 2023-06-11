@@ -159,7 +159,7 @@ const doChangePassword = async () => {
         if (valid) {
             loading.value = true
             userService.changePassword({
-                password: changePasswordForm.password,
+                oldPassword: changePasswordForm.password,
                 newPassword: changePasswordForm.newPassword
             }, () => {
                 loading.value = false

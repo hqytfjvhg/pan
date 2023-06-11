@@ -107,7 +107,7 @@ const doRenameFile = async () => {
         if (valid) {
             loading.value = true
             fileService.update({
-                fileId: panUtil.handleId(renameForm.fileId),
+                fileId: renameForm.fileId,
                 newFilename: renameForm.filename
             }, res => {
                 loading.value = false

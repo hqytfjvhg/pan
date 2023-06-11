@@ -92,15 +92,15 @@ const treeData = ref([])
 const doTransferFile = (targetParentId) => {
     let fileIds = ''
     if (props.item) {
-        fileIds = panUtil.handleId(props.item.fileId)
+        fileIds = props.item.fileId
     } else {
         let fileIdArr = new Array()
-        multipleSelection.value.forEach(item => fileIdArr.push(panUtil.handleId(item.fileId)))
+        multipleSelection.value.forEach(item => fileIdArr.push(item.fileId))
         fileIds = fileIdArr.join(panUtil.COMMON_SEPARATOR)
     }
     fileService.transfer({
         fileIds: fileIds,
-        targetParentId: panUtil.handleId(targetParentId)
+        targetParentId: targetParentId
     }, res => {
         loading.value = false
         treeDialogVisible.value = false

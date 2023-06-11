@@ -95,12 +95,12 @@ const doCopyFile = (targetParentId) => {
         fileIds = props.item.fileId
     } else {
         let fileIdArr = new Array()
-        multipleSelection.value.forEach(item => fileIdArr.push(panUtil.handleId(item.fileId)))
+        multipleSelection.value.forEach(item => fileIdArr.push(item.fileId))
         fileIds = fileIdArr.join(panUtil.COMMON_SEPARATOR)
     }
     fileService.copy({
         fileIds: fileIds,
-        targetParentId: panUtil.handleId(targetParentId)
+        targetParentId: targetParentId
     }, res => {
         loading.value = false
         treeDialogVisible.value = false

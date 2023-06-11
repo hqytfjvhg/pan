@@ -80,7 +80,7 @@ const doCreateFolder = async () => {
         if (valid) {
             loading.value = true
             fileService.createFolder({
-                parentId: panUtil.handleId(paramParentId.value),
+                parentId: paramParentId.value,
                 folderName: createFolderForm.folderName
             }, res => {
                 loading.value = false

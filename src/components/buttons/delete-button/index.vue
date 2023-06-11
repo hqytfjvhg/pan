@@ -46,12 +46,12 @@ const doDeleteFile = (fileIds) => {
 
 const deleteFile = () => {
     if (props.item) {
-        doDeleteFile(panUtil.handleId(props.item.fileId))
+        doDeleteFile(props.item.fileId)
         return
     }
     if (multipleSelection.value && multipleSelection.value.length > 0) {
         let fileIdArr = new Array()
-        multipleSelection.value.forEach(item => fileIdArr.push(panUtil.handleId(item.fileId)))
+        multipleSelection.value.forEach(item => fileIdArr.push(item.fileId))
         doDeleteFile(fileIdArr.join(panUtil.COMMON_SEPARATOR))
         return
     }

@@ -120,7 +120,7 @@ const hiddenOperation = (row, column, cell, event) => {
 
 const goInFolder = (fileId) => {
     fileService.getBreadcrumbs({
-        fileId: panUtil.handleId(fileId)
+        fileId: fileId
     }, res => {
         fileStore.setSearchFlag(false)
         breadcrumbStore.clear()
