@@ -1,17 +1,16 @@
-import {ref} from 'vue'
-import {defineStore} from 'pinia'
+import { ref } from "vue";
+import { defineStore } from "pinia";
 
-export const useUserStore = defineStore('user', () => {
+export const useUserStore = defineStore("user", () => {
+  const username = ref("");
 
-    const username = ref('')
+  function setUsername(newUsername) {
+    username.value = newUsername;
+  }
 
-    function setUsername(newUsername) {
-        username.value = newUsername
-    }
+  function clear() {
+    username.value = "";
+  }
 
-    function clear() {
-        username.value = ''
-    }
-
-    return {username, setUsername, clear}
-})
+  return { username, setUsername, clear };
+});

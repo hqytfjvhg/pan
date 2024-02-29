@@ -1,6 +1,6 @@
 <template>
-  <div class="login-content">
-    <div class="content">
+  <!-- <div class="login-content"> -->
+  <!-- <div class="content">
       <div class="form sign-in">
         <h2>R Pan 登录</h2>
         <label>
@@ -43,6 +43,168 @@
           </div>
         </div>
       </div>
+    </div> -->
+  <!-- </div> -->
+  <div class="container">
+    <div class="forms-container">
+      <div class="signin-signup">
+        <form action="#" class="sign-in-form">
+          <h2 class="title">登录</h2>
+          <div class="input-field">
+            <i class="fa fa-user"></i>
+            <input
+              type="text"
+              placeholder="用户名"
+              @keyup.enter="doLogin"
+              v-model="loginForm.username"
+              ref="usernameEl"
+            />
+          </div>
+          <div class="input-field">
+            <i class="fa fa-lock"></i>
+            <input
+              type="password"
+              placeholder="密码"
+              @keyup.enter="doLogin"
+              v-model="loginForm.password"
+            />
+          </div>
+
+          <p class="forgot-pass">
+            <a href="javascript:" @click="goForget"> 忘记密码？ </a>
+          </p>
+
+          <el-button
+            type="primary"
+            class="btn solid"
+            :loading="loading"
+            @click="doLogin"
+            >立即登录</el-button
+          >
+          <p class="social-text">通过其他方式</p>
+          <div class="social-media">
+            <a href="#" class="social-icon">
+              <i class="fa fa-qq"></i>
+            </a>
+            <a href="#" class="social-icon">
+              <i class="fa fa-weixin"></i>
+            </a>
+            <a href="#" class="social-icon">
+              <i class="fa fa-weibo"></i>
+            </a>
+            <a href="#" class="social-icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                height="16"
+                width="14"
+                viewBox="0 0 448 512"
+              >
+                <path
+                  d="M377.7 32H70.3C31.4 32 0 63.4 0 102.3v307.5C0 448.6 31.4 480 70.3 480h307.5c38.5 0 69.8-31.1 70.3-69.6-46-25.6-110.6-60.3-171.6-88.4-32.1 44-84.1 81-148.6 81-70.6 0-93.7-45.3-97-76.4-4-39 14.9-81.5 99.5-81.5 35.4 0 79.4 10.3 127.1 25 16.5-30.1 26.5-60.3 26.5-60.3h-178.2v-16.7h92.1v-31.2H88.3v-19h109.4V92.3h50.9v50.4h109.4v19H248.6v31.2h88.8s-15.2 46.6-38.4 90.9c48.9 16.7 100 36 148.6 52.7V102.3C447.8 63.6 416.4 32 377.7 32zM47.3 323c1 20.2 10.3 53.7 69.9 53.7 52.1 0 92.6-39.7 117.9-72.9-44.6-18.7-84.5-31.4-109.4-31.4-67.5 0-79.4 33.1-78.4 50.6z"
+                />
+              </svg>
+            </a>
+          </div>
+        </form>
+
+        <form action="#" class="sign-up-form">
+          <h2 class="title">注册</h2>
+          <div class="input-field">
+            <i class="fa fa-user"></i>
+            <input
+              type="text"
+              placeholder="用户名"
+              v-model="registerForm.username"
+              @keyup.enter="doRegister"
+              ref="usernameEl"
+            />
+          </div>
+          <div class="input-field">
+            <i class="fa fa-lock"></i>
+            <input
+              type="password"
+              placeholder="密码"
+              v-model="registerForm.password"
+              @keyup.enter="doRegister"
+            />
+          </div>
+          <div class="input-field">
+            <i class="fa fa-lock"></i>
+            <input
+              type="password"
+              placeholder="确认密码"
+              v-model="registerForm.rePassword"
+              @keyup.enter="doRegister"
+            />
+          </div>
+          <div class="input-field">
+            <i class="fa fa-lock"></i>
+            <input
+              placeholder="密保问题"
+              v-model="registerForm.question"
+              @keyup.enter="doRegister"
+            />
+          </div>
+          <div class="input-field">
+            <i class="fa fa-lock"></i>
+            <input
+              placeholder="密保答案"
+              v-model="registerForm.answer"
+              @keyup.enter="doRegister"
+            />
+          </div>
+
+          <!-- <input type="submit" class="btn" value="立即注册" /> -->
+          <el-button class="btn" :loading="loading" @click="doRegister"
+            >立即注册</el-button
+          >
+
+          <p class="social-text">通过其他方式</p>
+          <div class="social-media">
+            <a href="#" class="social-icon">
+              <i class="fa fa-qq"></i>
+            </a>
+            <a href="#" class="social-icon">
+              <i class="fa fa-weixin"></i>
+            </a>
+            <a href="#" class="social-icon">
+              <i class="fa fa-weibo"></i>
+            </a>
+            <a href="#" class="social-icon">
+              <!-- <i class="fa fa-alipay"></i> -->
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                height="16"
+                width="14"
+                viewBox="0 0 448 512"
+              >
+                <path
+                  d="M377.7 32H70.3C31.4 32 0 63.4 0 102.3v307.5C0 448.6 31.4 480 70.3 480h307.5c38.5 0 69.8-31.1 70.3-69.6-46-25.6-110.6-60.3-171.6-88.4-32.1 44-84.1 81-148.6 81-70.6 0-93.7-45.3-97-76.4-4-39 14.9-81.5 99.5-81.5 35.4 0 79.4 10.3 127.1 25 16.5-30.1 26.5-60.3 26.5-60.3h-178.2v-16.7h92.1v-31.2H88.3v-19h109.4V92.3h50.9v50.4h109.4v19H248.6v31.2h88.8s-15.2 46.6-38.4 90.9c48.9 16.7 100 36 148.6 52.7V102.3C447.8 63.6 416.4 32 377.7 32zM47.3 323c1 20.2 10.3 53.7 69.9 53.7 52.1 0 92.6-39.7 117.9-72.9-44.6-18.7-84.5-31.4-109.4-31.4-67.5 0-79.4 33.1-78.4 50.6z"
+                />
+              </svg>
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="panels-container">
+      <div class="panel left-panel">
+        <div class="content">
+          <h3>加入我们</h3>
+          <p>加入我们，成为本站的一份子。</p>
+          <button class="btn transparent" id="sign-up-btn">去注册</button>
+        </div>
+        <img src="@/assets/imgs/log.svg" class="image" alt="" />
+      </div>
+      <div class="panel right-panel">
+        <div class="content">
+          <h3>已有帐号？</h3>
+          <p>立即登录已有帐号，享受独家权益。</p>
+          <button class="btn transparent" id="sign-in-btn">去登录</button>
+        </div>
+        <img src="@/assets/imgs/register.svg" class="image" alt="" />
+      </div>
     </div>
   </div>
 </template>
@@ -56,6 +218,7 @@ import userService from "@/api/user";
 import { setToken } from "@/utils/cookie";
 import { useFileStore } from "@/stores/file";
 import { useUserStore } from "@/stores/user";
+import "@/assets/css/loginRegister.css";
 
 const router = useRouter();
 
@@ -77,15 +240,34 @@ const { setUsername } = userStore;
 const usernameEl = ref(null);
 onMounted(() => {
   usernameEl.value.focus();
+
+  const sign_in_btn = document.querySelector("#sign-in-btn");
+  const sign_up_btn = document.querySelector("#sign-up-btn");
+  const container = document.querySelector(".container");
+
+  sign_up_btn.addEventListener("click", () => {
+    container.classList.add("sign-up-mode");
+  });
+
+  sign_in_btn.addEventListener("click", () => {
+    container.classList.remove("sign-up-mode");
+  });
 });
 
 const doLogin = () => {
   if (checkLoginForm()) {
+    // console.log(loginForm);
     loading.value = true;
+    //请求
     userService.login(
+      //传参
       loginForm,
+      //返回结果
       (res) => {
-        setToken(res.data);
+        // console.log(11111);
+        //在cookie存token
+        setToken(res.data.token);
+        // setToken(res.data);
         userService.info(
           (res) => {
             setParentId(res.data.rootFileId);
@@ -96,6 +278,7 @@ const doLogin = () => {
           },
           (res) => {
             ElMessage.error(res.message);
+            console.log(res.message);
           }
         );
       },
@@ -123,28 +306,82 @@ const checkLoginForm = () => {
   return true;
 };
 
-const goRegister = () => {
-  router.push({ name: "Register" });
+// const goRegister = () => {
+//   router.push({ name: "Register" });
+// };
+
+//注册
+const registerForm = reactive({
+  username: "",
+  password: "",
+  rePassword: "",
+  question: "",
+  answer: "",
+});
+
+const doRegister = () => {
+  if (checkRegisterForm()) {
+    loading.value = true;
+    userService.register(
+      registerForm,
+      () => {
+        ElMessage.success("注册成功！即将跳转至登录页面");
+        // setTimeout(goLogin, 1000)
+        loading.value = false;
+      },
+      (res) => {
+        ElMessage.error(res.message);
+        loading.value = false;
+      }
+    );
+  }
+};
+
+const checkRegisterForm = () => {
+  if (!panUtil.checkUsername(registerForm.username)) {
+    ElMessage.error("请输入6-16位只包含数字和字母的用户名");
+    return false;
+  }
+  if (!panUtil.checkPassword(registerForm.password)) {
+    ElMessage.error("请输入8-16位的密码");
+    return false;
+  }
+  if (
+    !registerForm.rePassword ||
+    registerForm.password !== registerForm.rePassword
+  ) {
+    ElMessage.error("两次密码输入不一致");
+    return false;
+  }
+  if (!registerForm.question) {
+    ElMessage.error("请输入密保问题");
+    return false;
+  }
+  if (!registerForm.answer) {
+    ElMessage.error("请输入密保答案");
+    return false;
+  }
+  return true;
 };
 </script>
 
 <style scoped>
-*,
+/* *,
 *:before,
 *:after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-}
+} */
 
-input {
+/* input {
   border: none;
   outline: none;
   background: none;
   font-family: "Open Sans", Helvetica, Arial, sans-serif;
-}
+} */
 
-.content {
+/* .content {
   overflow: hidden;
   position: absolute;
   left: 50%;
@@ -153,16 +390,16 @@ input {
   height: 550px;
   margin: -300px 0 0 -450px;
   background: #fff;
-}
+} */
 
-.form {
+/* .form {
   position: relative;
   width: 640px;
   height: 100%;
   padding: 50px 30px 0;
-}
+} */
 
-.sub-cont {
+/* .sub-cont {
   overflow: hidden;
   position: absolute;
   left: 640px;
@@ -182,8 +419,8 @@ button {
   color: #fff;
   font-size: 15px;
   cursor: pointer;
-}
-
+} */
+/* 
 .img {
   overflow: hidden;
   z-index: 2;
@@ -193,9 +430,9 @@ button {
   width: 260px;
   height: 100%;
   padding-top: 360px;
-}
+} */
 
-.img:before {
+/* .img:before {
   content: "";
   position: absolute;
   right: 0;
@@ -214,9 +451,9 @@ button {
   width: 100%;
   height: 100%;
   background: rgba(0, 0, 0, 0.6);
-}
+} */
 
-.img__text {
+/* .img__text {
   z-index: 2;
   position: absolute;
   left: 0;
@@ -235,9 +472,9 @@ button {
 .img__text p {
   font-size: 14px;
   line-height: 1.5;
-}
+} */
 
-.img__btn {
+/* .img__btn {
   overflow: hidden;
   z-index: 2;
   position: relative;
@@ -272,9 +509,9 @@ button {
   align-items: center;
   width: 100%;
   height: 100%;
-}
+} */
 
-h2 {
+/* h2 {
   width: 100%;
   font-size: 26px;
   text-align: center;
@@ -292,9 +529,9 @@ label span {
   font-size: 12px;
   color: #909399;
   text-transform: uppercase;
-}
+} */
 
-input {
+/* input {
   display: block;
   width: 100%;
   margin-top: 5px;
@@ -302,9 +539,9 @@ input {
   font-size: 16px;
   border-bottom: 1px solid rgba(0, 0, 0, 0.4);
   text-align: center;
-}
+} */
 
-.submit {
+/* .submit {
   margin-top: 40px !important;
 }
 
@@ -317,5 +554,5 @@ input {
 
 .forgot-pass a {
   color: #cfcfcf;
-}
+} */
 </style>

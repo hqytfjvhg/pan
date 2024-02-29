@@ -77,6 +77,7 @@ let panUtil = {
   checkPassword(password) {
     return !!password && password.length >= 8 && password.length <= 16;
   },
+  //文件鼠标移入显示操作
   showOperation(dom) {
     let parentDiv = dom.firstElementChild;
     if (parentDiv && parentDiv.classList.contains("el-tooltip")) {
@@ -84,6 +85,7 @@ let panUtil = {
       div.style.display = "inline-block";
     }
   },
+  //鼠标移出不显示
   hiddenOperation(dom) {
     let parentDiv = dom.firstElementChild;
     if (parentDiv && parentDiv.classList.contains("el-tooltip")) {
@@ -132,7 +134,10 @@ let panUtil = {
     }
     return tagStr;
   },
+
+  //预览图片
   getPreviewUrl(fileId) {
+    //地址url+携带的文件id+
     return (
       this.getUrlPrefix() +
       "/file/preview?fileId=" +
@@ -141,15 +146,27 @@ let panUtil = {
       getToken()
     );
   },
+  getPreviewExcel(fileId) {
+    return (
+      this.getUrlPrefix() +
+      "/file/office/preview?fileId=" +
+      this.handleId(fileId) +
+      "&authorization=" +
+      getToken()
+    );
+  },
   getUrlPrefix() {
     return "http://39.108.113.174:8082";
+    // return "http://192.168.1.148:8082";
   },
+  //文件分片大小
   getChunkSize() {
     if (this.getChunkUploadSwitch()) {
       return 1024 * 1024 * 1;
     }
     return this.getMaxFileSize();
   },
+  //超大文件大小
   getMaxFileSize() {
     return 1024 * 1024 * 1024 * 3;
   },
@@ -159,6 +176,7 @@ let panUtil = {
   goHome() {
     window.location.href = "/";
   },
+  //存储文件id
   handleId(id) {
     return encodeURIComponent(id);
   },
