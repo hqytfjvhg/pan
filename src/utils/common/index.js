@@ -178,6 +178,7 @@ let panUtil = {
   },
   //存储文件id
   handleId(id) {
+    // console.log(encodeURIComponent(id));
     return encodeURIComponent(id);
   },
 };

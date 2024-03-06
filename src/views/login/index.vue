@@ -327,6 +327,10 @@ const doRegister = () => {
       () => {
         ElMessage.success("注册成功！即将跳转至登录页面");
         // setTimeout(goLogin, 1000)
+        //模拟点击事件跳转到登录模块
+        const sign_in_btn = document.querySelector("#sign-in-btn");
+        const clickEvent = new Event("click");
+        sign_in_btn.dispatchEvent(clickEvent);
         loading.value = false;
       },
       (res) => {

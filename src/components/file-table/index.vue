@@ -185,14 +185,21 @@ const openNewPage = (path, name, params, query) => {
     params: params,
     query: query,
   });
+  // console.log(href);
   window.open(href, "_blank");
 };
-//文档
+//文档,换了第三方库，需要判断是word还是excel，跳转传参把文件类型传上
 const showOffice = (row) => {
-  console.log(1111);
-  openNewPage("/preview/office", "PreviewOffice", {
-    fileId: panUtil.handleId(row.fileId),
-  });
+  // console.log(1111);
+  // console.log(row);
+  openNewPage(
+    "/preview/office",
+    "PreviewOffice",
+    {
+      fileId: panUtil.handleId(row.fileId),
+    },
+    { fileType: row.fileType }
+  );
   // openNewPage("/preview", "PreviewOffice", {
   //   fileId: panUtil.handleId(row.fileId),
   // });
