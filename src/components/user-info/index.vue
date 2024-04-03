@@ -1,10 +1,13 @@
 <template>
   <div class="pan-header-user-info">
     <el-dropdown @command="handleCommand">
-      <span class="pan-user-info">
-        欢迎您,{{ username }}
-        <el-icon class="el-icon--right"><arrow-down /></el-icon>
-      </span>
+      <div class="pan-user-info">
+        <span>{{ username }}</span>
+        <el-avatar
+          src="https://cube.elemecdn.com/0/88/03b0d39583f48206768a7534e55bcpng.png"
+        />
+        <!-- <el-icon class="el-icon--right"><arrow-down /></el-icon> -->
+      </div>
       <template #dropdown>
         <el-dropdown-menu>
           <el-dropdown-item command="changePassword">修改密码</el-dropdown-item>
@@ -88,14 +91,14 @@ import { useNavbarStore } from "@/stores/navbar";
 import { useTaskStore } from "@/stores/task";
 
 const userStore = useUserStore();
-const { username } = storeToRefs(userStore);
+const { username, changePasswordDialogVisible } = storeToRefs(userStore);
 
 const breadcrumbStore = useBreadcrumbStore();
 const fileStore = useFileStore();
 const navbarStore = useNavbarStore();
 const taskStore = useTaskStore();
 
-const changePasswordDialogVisible = ref(false);
+// const changePasswordDialogVisible = ref(false);
 const loading = ref(false);
 
 const changePasswordForm = reactive({
@@ -230,5 +233,13 @@ onMounted(() => {
 }
 .pan-user-info {
   color: #409eff;
+  display: flex;
+  align-items: center;
 }
+.pan-user-info span {
+  margin-right: 10px;
+}
+/* :deep(.el-dropdown) {
+  color: #fff;
+} */
 </style>

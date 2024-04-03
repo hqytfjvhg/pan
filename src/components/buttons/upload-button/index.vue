@@ -1,5 +1,22 @@
 <template>
   <div class="upload-button-content">
+    <!-- <div id="upload-content" class="upload-content">
+      <el-button type="primary">上传</el-button>
+    </div> -->
+    <!-- <el-upload
+      v-model:file-list="fileList"
+      id="upload-content"
+      class="upload-demo"
+      action=""
+      multiple
+      :on-preview="handlePreview"
+      :on-remove="handleRemove"
+      :before-remove="beforeRemove"
+      :limit="3"
+      :on-exceed="handleExceed"
+    >
+      <el-button type="primary" >上传</el-button>
+    </el-upload> -->
     <el-button
       v-if="roundFlag"
       type="primary"
@@ -13,13 +30,21 @@
         <Upload />
       </el-icon>
     </el-button>
-    <el-button
+
+    <!-- <el-button
       v-if="circleFlag"
       icon="Upload"
       size="size"
       id="uploadButton"
       circle
-    ></el-button>
+    ></el-button> -->
+    <div
+      v-if="circleFlag"
+      id="uploadButton"
+      @click="uploadDialogVisible = true"
+    >
+      上传文件
+    </div>
     <div>
       <el-dialog
         title="文件上传"
@@ -69,7 +94,7 @@ import { useTaskStore } from "@/stores/task";
 import { storeToRefs } from "pinia";
 
 const fileStore = useFileStore();
-const taskStore = useTaskStore();
+const taskStore = useTaskStore(); //上传文件列表
 
 const { paramParentId } = storeToRefs(fileStore);
 
@@ -124,17 +149,21 @@ const fileOptions = {
 let uploader = undefined;
 const assignFlag = ref(false);
 
+//打开弹窗的回调
 const rebindUploader = () => {
   if (uploader && !uploader.support) {
     ElMessage.error("本浏览器不支持simple-uploader，请更换浏览器重试");
   }
   if (uploader && !assignFlag.value) {
+    //uploader.assignBrowse文件选择绑定要id元素上
     uploader.assignBrowse(document.getElementById("upload-content"));
+    //uploader.assignDrop文件拖拽绑定到id元素上
     uploader.assignDrop(document.getElementById("upload-content"));
     assignFlag.value = true;
   }
 };
 
+//上传文件
 const filesAdded = (files, fileList, event) => {
   // 插件在调用该方法之前会自动过滤选择的文件 去除正在上传的文件 新添加的文件就是第一个参数files
   uploadDialogVisible.value = false;
@@ -167,6 +196,7 @@ const filesAdded = (files, fileList, event) => {
       MD5(f.file, (e, md5) => {
         f["uniqueIdentifier"] = md5;
         //数据库没有唯一标识
+        //请求后端上传文件
         fileService.secUpload(
           {
             filename: f.name,
@@ -214,6 +244,7 @@ const filesAdded = (files, fileList, event) => {
 
 const uploadProgress = (rootFile, file, chunk) => {
   let uploadTaskItem = taskStore.getUploadTask(file.name);
+  //文件是否正在上传
   if (file.isUploading()) {
     if (uploadTaskItem.status !== panUtil.fileStatus.UPLOADING.code) {
       taskStore.updateStatus({
@@ -224,14 +255,15 @@ const uploadProgress = (rootFile, file, chunk) => {
     }
     taskStore.updateProcess({
       filename: file.name,
-      speed: panUtil.translateSpeed(file.averageSpeed),
-      percentage: Math.floor(file.progress() * 100),
-      uploadedSize: panUtil.translateFileSize(file.sizeUploaded()),
-      timeRemaining: panUtil.translateTime(file.timeRemaining()),
+      speed: panUtil.translateSpeed(file.averageSpeed), //上传速度
+      percentage: Math.floor(file.progress() * 100), //进度乘以100
+      uploadedSize: panUtil.translateFileSize(file.sizeUploaded()), //把当前正在上传完的大小计算完后存储起来，直接正在上传大小/总大小
+      timeRemaining: panUtil.translateTime(file.timeRemaining()), //上传时间
     });
   }
 };
 
+//文件合并
 const doMerge = (file) => {
   let uploadTaskItem = taskStore.getUploadTask(file.name);
   //文件状态标识
@@ -322,6 +354,7 @@ const fileUploaded = (rootFile, file, message, chunk) => {
 
 const uploadComplete = () => {};
 
+//上传出错
 const uploadError = (rootFile, file, message, chunk) => {
   taskStore.updateStatus({
     filename: file.name,

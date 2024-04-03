@@ -2,14 +2,15 @@
   <div class="pan-main-file-list-content">
     <el-table
       v-loading="tableLoading"
-      ref="fileTableRef"
+      ref="tableRef"
       :data="fileList"
       :height="tableHeight"
-      tooltip-effect="dark"
-      style="width: 100%"
+      tooltip-effect="light"
       @selection-change="handleSelectionChange"
       @cell-mouse-enter="showOperation"
       @cell-mouse-leave="hiddenOperation"
+      @cell-contextmenu="handleCellContextmenu"
+      :row-style="rowStyle"
     >
       <el-table-column type="selection" width="55"> </el-table-column>
       <el-table-column
@@ -17,20 +18,66 @@
         prop="filename"
         sortable
         show-overflow-tooltip
-        min-width="750"
       >
         <template #default="scope">
           <!-- 根据不同文件显示图标、文件名，点击文件获取当前行的文件类型从而判断是新开页面还是直接预览 -->
           <div @click="clickFilename(scope.row)" class="file-name-content">
-            <i
+            <!-- <i
               :class="getFileFontElement(scope.row.fileType)"
               style="margin-right: 15px; font-size: 20px; cursor: pointer"
-            />
-            <span style="cursor: pointer">{{ scope.row.filename }}</span>
+            /> -->
+            <div>
+              <img
+                :src="getFileFontElement(scope.row.fileType)"
+                alt=""
+                style="width: 28px; height: 28px; margin-right: 15px"
+              />
+              <span style="cursor: pointer">{{ scope.row.filename }}</span>
+            </div>
           </div>
           <!-- 鼠标放上去显示操作列 -->
           <div class="file-operation-content">
-            <el-tooltip
+            <el-dropdown ref="dropdownRef" trigger="click">
+              <span class="el-dropdown-link">
+                <el-icon><MoreFilled /></el-icon>
+              </span>
+              <template #dropdown>
+                <el-dropdown-menu>
+                  <el-dropdown-item>
+                    <download-button size="small" circle-flag :item="scope.row"
+                  /></el-dropdown-item>
+                  <el-dropdown-item>
+                    <share-button size="small" circle-flag :item="scope.row"
+                  /></el-dropdown-item>
+                  <!-- <el-dropdown-item disabled>音视频识别模块</el-dropdown-item>
+                  <el-dropdown-item>
+                    <DownloadIdentifyButton
+                      size="small"
+                      circle-flag
+                      :item="scope.row"
+                    />
+                  </el-dropdown-item> -->
+                  <el-dropdown-item divided>
+                    <rename-button size="small" circle-flag :item="scope.row" />
+                  </el-dropdown-item>
+                  <el-dropdown-item>
+                    <copy-button size="small" circle-flag :item="scope.row"
+                  /></el-dropdown-item>
+                  <el-dropdown-item
+                    ><transfer-button
+                      size="small"
+                      circle-flag
+                      :item="scope.row"
+                    />
+                  </el-dropdown-item>
+
+                  <el-dropdown-item divided>
+                    <delete-button size="small" circle-flag :item="scope.row"
+                  /></el-dropdown-item>
+                </el-dropdown-menu>
+              </template>
+            </el-dropdown>
+            <!-- <el-tooltip
               class="item"
               effect="light"
               content="下载"
@@ -77,7 +124,7 @@
               placement="top"
             >
               <transfer-button size="small" circle-flag :item="scope.row" />
-            </el-tooltip>
+            </el-tooltip> -->
           </div>
         </template>
       </el-table-column>
@@ -86,7 +133,6 @@
         v-if="searchFlag"
         prop="parentFilename"
         label="位置"
-        min-width="120"
         align="center"
       >
         <template #default="scope">
@@ -99,8 +145,8 @@
         prop="fileSizeDesc"
         sortable
         label="大小"
-        min-width="120"
         align="center"
+        width="150px"
       >
       </el-table-column>
       <el-table-column
@@ -108,10 +154,39 @@
         sortable
         align="center"
         label="修改日期"
-        min-width="240"
+        width="250"
       >
       </el-table-column>
     </el-table>
+    <div class="upload">
+      <el-dropdown trigger="click">
+        <el-button
+          type="primary"
+          circle
+          style="font-size: 30px; width: 60px; height: 60px"
+          ><el-icon><Plus /></el-icon
+        ></el-button>
+        <template #dropdown>
+          <el-dropdown-menu>
+            <el-dropdown-item
+              ><img
+                src="src/assets/imgs/upload.png"
+                style="width: 20px; height: 20px; margin-right: 10px"
+              />
+              <upload-button size="default" circle-flag />
+            </el-dropdown-item>
+            <el-dropdown-item
+              ><img
+                src="src/assets/imgs/newDoc.png"
+                alt=""
+                style="width: 20px; height: 20px; margin-right: 10px"
+              />
+              <create-folder-button size="default" circle-flag />
+            </el-dropdown-item>
+          </el-dropdown-menu>
+        </template>
+      </el-dropdown>
+    </div>
   </div>
 </template>
 
@@ -122,6 +197,10 @@ import RenameButton from "@/components/buttons/rename-button/index.vue";
 import CopyButton from "@/components/buttons/copy-button/index.vue";
 import TransferButton from "@/components/buttons/transfer-button/index.vue";
 import ShareButton from "@/components/buttons/share-button/index.vue";
+import UploadButton from "@/components/buttons/upload-button/index.vue";
+import CreateFolderButton from "@/components/buttons/create-folder-button/index.vue";
+import DownloadIdentifyButton from "@/components/buttons/download-identify-button/index.vue";
+
 import fileService from "@/api/file";
 import panUtil from "@/utils/common";
 import { onMounted, ref } from "vue";
@@ -139,14 +218,40 @@ const router = useRouter();
 const fileStore = useFileStore();
 const breadcrumbStore = useBreadcrumbStore();
 
-const { fileList, tableLoading, searchFlag } = storeToRefs(fileStore);
+const { fileList, tableLoading, searchFlag, multipleSelection } =
+  storeToRefs(fileStore);
 
-const tableHeight = ref(window.innerHeight - 200);
+const tableHeight = ref(window.innerHeight - 150);
+// console.log("表格宽度", tableHeight.value);
 
 //表格多选
 const handleSelectionChange = (multipleSelection) => {
   fileStore.setMultipleSelection(multipleSelection);
 };
+//表格选中当前行的背景颜色
+const rowStyle = ({ row }) => {
+  if (multipleSelection && multipleSelection._rawValue.length > 0) {
+    if (multipleSelection._rawValue[0].realFileId === row.realFileId) {
+      return { "background-color": "rgba(99, 125, 255, 0.12)" };
+    }
+  }
+  return {};
+};
+const tableRef = ref(null);
+// const dropdownVisible = ref(false);
+//表格右键
+// const handleCellContextmenu = (event, row, column, cell) => {
+//   document.oncontextmenu = (e) => {
+//     e.preventDefault();
+//   };
+//   console.log(dropdownVisible);
+//   // event.preventDefault(); // 阻止默认的右键菜单
+//   // document.oncontextmenu = false;
+//   dropdownVisible.value = true;
+// };
+// const handleCommand = (command) => {
+//   dropdownVisible.value = false; // 处理完命令后隐藏下拉菜单
+// };
 
 //鼠标移入当前行
 const showOperation = (row, column, cell, event) => {
@@ -277,7 +382,7 @@ const clickFilename = (row) => {
     case 0:
       goInFolder(row.fileId);
       break;
-    //3是excel文件，4是word文件，都执行了showOffice函数，无法预览
+    //3是excel文件，4是word文件，10是ppt，都执行了showOffice函数，无法预览
     case 3:
     case 4:
     case 10:
@@ -309,17 +414,40 @@ onMounted(() => {
 });
 </script>
 
-<style>
+<style scoped>
 .pan-main-file-list-content {
   width: 100%;
   height: 100%;
   margin-top: 20px;
+  padding: 0 10px;
 }
 
 .file-operation-content {
   display: none;
   position: absolute;
-  right: 100px;
-  top: 8px;
+  right: 0px;
+  top: 30%;
+}
+.upload {
+  position: fixed;
+  bottom: 50px;
+  right: 50px;
+  z-index: 8;
+}
+:deep(.el-checkbox__inner) {
+  border-radius: 50%;
+}
+:deep(.el-checkbox__input.is-checked .el-checkbox__inner) {
+  background-color: #637dff;
+  border-color: #637dff;
+  border-radius: 50%;
+}
+:deep(.el-checkbox__input.is-indeterminate .el-checkbox__inner) {
+  background-color: #637dff;
+  border-color: #637dff;
+  border-radius: 50%;
+}
+:deep(.el-table__body tr.current-row > td.el-table__cell) {
+  background-color: rgba(99, 125, 255, 0.12);
 }
 </style>

@@ -98,6 +98,7 @@ let fileService = {
       .then((res) => resolve(res))
       .catch((err) => reject(err));
   },
+  //文件合并
   merge: function (data, resolve, reject) {
     http({
       url: "/file/merge",

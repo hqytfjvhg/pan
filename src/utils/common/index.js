@@ -38,6 +38,7 @@ let panUtil = {
       text: "服务器处理中",
     },
   },
+  //文件大小计算
   translateFileSize(fileSize) {
     let KB_STR = "K",
       MB_STR = "M",
@@ -55,9 +56,11 @@ let panUtil = {
     }
     return fileSize.toFixed(2) + fileSizeSuffix;
   },
+  //文件上传速度
   translateSpeed(byteSpeed) {
     return this.translateFileSize(byteSpeed) + "/s";
   },
+  //上传时间
   translateTime(timeRemaining) {
     if (!timeRemaining || Number.POSITIVE_INFINITY === timeRemaining) {
       return "--:--:--";
@@ -97,37 +100,48 @@ let panUtil = {
     let tagStr = "fa fa-file";
     switch (type) {
       case 0:
-        tagStr = "fa fa-folder-o";
+        // tagStr = "fa fa-folder-o";
+        tagStr = "folder";
         break;
       case 2:
-        tagStr = "fa fa-file-archive-o";
+        // tagStr = "fa fa-file-archive-o";
+        tagStr = "src/assets/imgs/zip.png";
         break;
       case 3:
-        tagStr = "fa fa-file-excel-o";
+        // tagStr = "fa fa-file-excel-o";
+        tagStr = "src/assets/imgs/excel.png";
         break;
       case 4:
-        tagStr = "fa fa-file-word-o";
+        // tagStr = "fa fa-file-word-o";
+        tagStr = "src/assets/imgs/doc.png";
         break;
       case 5:
-        tagStr = "fa fa-file-pdf-o";
+        // tagStr = "fa fa-file-pdf-o";
+        tagStr = "src/assets/imgs/pdf.png";
         break;
       case 6:
-        tagStr = "fa fa-file-text-o";
+        // tagStr = "fa fa-file-text-o";
+        tagStr = "src/assets/imgs/txt.png";
         break;
       case 7:
-        tagStr = "fa fa-file-image-o";
+        // tagStr = "fa fa-file-image-o";
+        tagStr = "src/assets/imgs/img.png";
         break;
       case 8:
-        tagStr = "fa fa-file-audio-o";
+        // tagStr = "fa fa-file-audio-o";
+        tagStr = "src/assets/imgs/mp3.png";
         break;
       case 9:
-        tagStr = "fa fa-file-video-o";
+        // tagStr = "fa fa-file-video-o";
+        tagStr = "src/assets/imgs/mp4.png";
         break;
       case 10:
-        tagStr = "fa fa-file-powerpoint-o";
+        // tagStr = "fa fa-file-powerpoint-o";
+        tagStr = "src/assets/imgs/ppt.png";
         break;
       case 11:
-        tagStr = "fa fa-file-code-o";
+        // tagStr = "fa fa-file-code-o";
+        tagStr = "src/assets/imgs/code.png";
         break;
       default:
         break;
@@ -157,7 +171,7 @@ let panUtil = {
   },
   getUrlPrefix() {
     return "http://39.108.113.174:8082";
-    // return "http://192.168.1.148:8082";
+    // return "http://192.168.1.142:8082";
   },
   //文件分片大小
   getChunkSize() {

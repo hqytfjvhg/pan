@@ -13,7 +13,7 @@
         <el-col :span="18">
           <!--视频播放容器-->
           <div class="video-content">
-            <!-- 原生的视频播放组件，自动播放，按钮显示 -->
+            <!-- 原生的视频播放组件，加载完自动播放，按钮显示 -->
             <video
               id="r_pan_video_player"
               :src="videoShowPath"
@@ -24,6 +24,7 @@
         </el-col>
         <el-col :span="6">
           <div class="video-list-content">
+            <!-- 默认选中当前的文件 -->
             <el-menu
               class="video-list"
               :default-active="activeIndex"
@@ -59,14 +60,18 @@ const videoList = ref([]);
 const videoShowPath = ref("");
 const activeIndex = ref("0");
 
+//解析视频列表的数据
 const renderVideoList = (dataList) => {
   videoList.value = new Array();
   dataList.forEach((item, index) => {
+    console.log(item);
+    //截取文件名，不要后面的.mp4，从0到最后一个.
     item.filename = item.filename.substring(0, item.filename.lastIndexOf("."));
+    //文件名显示16个字
     if (item.filename.length > 15) {
       item.filename = item.filename.substring(0, 16) + "...";
     }
-    //显示当前播放的文件名
+    //显示当前点击播放的文件名
     if (item.fileId === route.params.fileId) {
       videoName.value = item.filename;
       videoShowPath.value = panUtil.getPreviewUrl(item.fileId);
@@ -77,6 +82,7 @@ const renderVideoList = (dataList) => {
   activeIndex.value = route.params.fileId;
 };
 
+//找当前播放视频的下一条
 const selectNext = () => {
   let i = "",
     currentFileId = activeIndex.value;
@@ -86,16 +92,20 @@ const selectNext = () => {
       return true;
     }
   });
+  //已经是最后了直接返回
   if (i === videoList.value.length - 1) {
     return;
   }
+  //当前索引+1
   let item = videoList.value[++i];
   videoName.value = item.filename;
   videoShowPath.value = panUtil.getPreviewUrl(item.fileId);
   activeIndex.value = item.fileId;
 };
 
+//点击文件列表其他的视频,index是文件ID
 const selectVideo = (index) => {
+  // console.log(index);
   activeIndex.value = index;
   videoList.value.some((item) => {
     if (item.fileId === index) {
@@ -106,6 +116,7 @@ const selectVideo = (index) => {
   });
 };
 
+//监听视频是否播放完毕，完毕了调用下一条视频
 const listenVideoPlayer = () => {
   document.getElementById("r_pan_video_player").addEventListener(
     "ended",

@@ -3,6 +3,7 @@ import { defineStore } from "pinia";
 
 export const useUserStore = defineStore("user", () => {
   const username = ref("");
+  const changePasswordDialogVisible = ref(false);
 
   function setUsername(newUsername) {
     username.value = newUsername;
@@ -12,5 +13,5 @@ export const useUserStore = defineStore("user", () => {
     username.value = "";
   }
 
-  return { username, setUsername, clear };
+  return { username, changePasswordDialogVisible, setUsername, clear };
 });

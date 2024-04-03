@@ -1,103 +1,113 @@
-import {computed, ref} from 'vue'
-import {defineStore} from 'pinia'
-import panUtil from '@/utils/common'
-import {ElMessage} from 'element-plus'
+import { computed, ref } from "vue";
+import { defineStore } from "pinia";
+import panUtil from "@/utils/common";
+import { ElMessage } from "element-plus";
 
-export const useTaskStore = defineStore('task', () => {
+export const useTaskStore = defineStore("task", () => {
+  const taskList = ref([]);
+  const viewFlag = ref(false);
 
-    const taskList = ref([])
-    const viewFlag = ref(false)
+  const uploadTaskNum = computed(() => taskList.value.length);
+  const uploadTaskFlag = computed(() => taskList.value.length <= 0);
 
-    const uploadTaskNum = computed(() => taskList.value.length)
-    const uploadTaskFlag = computed(() => taskList.value.length <= 0)
+  function clear() {
+    taskList.value = new Array();
+    viewFlag.value = false;
+  }
 
-    function clear() {
-        taskList.value = new Array()
-        viewFlag.value = false
+  function add(taskItem) {
+    taskList.value.push(taskItem);
+  }
+
+  function remove(filename) {
+    for (let i = 0; i < taskList.value.length; i++) {
+      if (filename === taskList.value[i].filename) {
+        taskList.value.splice(i, 1);
+        break;
+      }
     }
+  }
 
-    function add(taskItem) {
-        taskList.value.push(taskItem)
-    }
+  //更新文件上传状态
+  function updateStatus(param) {
+    let taskItem = taskList.value.find(
+      (taskItem) => param.filename === taskItem.filename
+    );
+    taskItem.status = param.status;
+    taskItem.statusText = param.statusText;
+  }
+  //更新文件上传进度条
+  function updateProcess(param) {
+    let taskItem = taskList.value.find(
+      (taskItem) => param.filename === taskItem.filename
+    );
+    taskItem.speed = param.speed;
+    taskItem.percentage = param.percentage;
+    taskItem.uploadedSize = param.uploadedSize;
+    taskItem.timeRemaining = param.timeRemaining;
+  }
 
-    function remove(filename) {
-        for (let i = 0; i < taskList.value.length; i++) {
-            if (filename === taskList.value[i].filename) {
-                taskList.value.splice(i, 1)
-                break
-            }
+  function pause(filename) {
+    let taskItem = taskList.value.find(
+      (taskItem) => filename === taskItem.filename
+    );
+    taskItem.target.pause();
+    taskItem.status = panUtil.fileStatus.PAUSE.code;
+    taskItem.statusText = panUtil.fileStatus.PAUSE.text;
+  }
+
+  function resume(filename) {
+    let taskItem = taskList.value.find(
+      (taskItem) => filename === taskItem.filename
+    );
+    taskItem.target.resume();
+  }
+
+  function cancel(filename) {
+    for (let i = 0; i < taskList.value.length; i++) {
+      if (filename === taskList.value[i].filename) {
+        taskList.value[i].target.cancel();
+        taskList.value.splice(i, 1);
+        if (taskList.value.length === 0) {
+          viewFlag.value = false;
         }
+        ElMessage.info("文件：" + filename + " 取消上传");
+        break;
+      }
     }
+  }
 
-    function updateStatus(param) {
-        let taskItem = taskList.value.find(taskItem => param.filename === taskItem.filename)
-        taskItem.status = param.status
-        taskItem.statusText = param.statusText
-    }
+  function retry(filename) {
+    let taskItem = taskList.value.find(
+      (taskItem) => filename === taskItem.filename
+    );
+    taskItem.target.bootstrap();
+    taskItem.target.resume();
+  }
 
-    function updateProcess(param) {
-        let taskItem = taskList.value.find(taskItem => param.filename === taskItem.filename)
-        taskItem.speed = param.speed
-        taskItem.percentage = param.percentage
-        taskItem.uploadedSize = param.uploadedSize
-        taskItem.timeRemaining = param.timeRemaining
-    }
+  function updateViewFlag(newViewFlag) {
+    viewFlag.value = newViewFlag;
+  }
 
-    function pause(filename) {
-        let taskItem = taskList.value.find(taskItem => filename === taskItem.filename)
-        taskItem.target.pause()
-        taskItem.status = panUtil.fileStatus.PAUSE.code
-        taskItem.statusText = panUtil.fileStatus.PAUSE.text
-    }
+  function getUploadTask(filename) {
+    return taskList.value.find((taskItem) => filename === taskItem.filename);
+  }
 
-    function resume(filename) {
-        let taskItem = taskList.value.find(taskItem => filename === taskItem.filename)
-        taskItem.target.resume()
-    }
-
-    function cancel(filename) {
-        for (let i = 0; i < taskList.value.length; i++) {
-            if (filename === taskList.value[i].filename) {
-                taskList.value[i].target.cancel()
-                taskList.value.splice(i, 1)
-                if (taskList.value.length === 0) {
-                    viewFlag.value = false
-                }
-                ElMessage.info('文件：' + filename + ' 取消上传')
-                break
-            }
-        }
-    }
-
-    function retry(filename) {
-        let taskItem = taskList.value.find(taskItem => filename === taskItem.filename)
-        taskItem.target.bootstrap()
-        taskItem.target.resume()
-    }
-
-    function updateViewFlag(newViewFlag) {
-        viewFlag.value = newViewFlag
-    }
-
-    function getUploadTask(filename) {
-        return taskList.value.find(taskItem => filename === taskItem.filename)
-    }
-
-    return {
-        taskList,
-        viewFlag,
-        uploadTaskNum,
-        uploadTaskFlag,
-        clear,
-        add,
-        remove,
-        updateStatus,
-        updateProcess,
-        pause,
-        resume,
-        cancel,
-        retry,
-        updateViewFlag,
-        getUploadTask
-    }
-})
+  return {
+    taskList,
+    viewFlag,
+    uploadTaskNum,
+    uploadTaskFlag,
+    clear,
+    add,
+    remove,
+    updateStatus,
+    updateProcess,
+    pause,
+    resume,
+    cancel,
+    retry,
+    updateViewFlag,
+    getUploadTask,
+  };
+});

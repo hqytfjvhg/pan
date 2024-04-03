@@ -15,8 +15,8 @@
 
 <style scoped>
 .pan-main-content-wrapper .pan-main-content {
-  top: 62px;
-  left: 194px;
+  top: 0px;
+  left: 248px;
   bottom: 0;
   right: 0;
   z-index: 1;
