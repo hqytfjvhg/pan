@@ -1,6 +1,6 @@
 <template>
   <div class="create-folder-button-content">
-    <el-button
+    <!-- <el-button
       v-if="roundFlag"
       type="success"
       :size="size"
@@ -11,9 +11,14 @@
       <el-icon class="el-icon--right">
         <FolderAdd />
       </el-icon>
-    </el-button>
+    </el-button> -->
     <!-- <el-button v-if="circleFlag" icon="FolderAdd" type="success" :size="size" circle
                    @click="createFolderDialogVisible = true"></el-button> -->
+    <div v-if="roundFlag" @click="createFolderDialogVisible = true">
+      新建文件夹<el-icon class="el-icon--right">
+        <FolderAdd />
+      </el-icon>
+    </div>
     <div v-if="circleFlag" @click="createFolderDialogVisible = true">
       新建文件夹
     </div>

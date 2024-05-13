@@ -13,11 +13,13 @@
         <Download />
       </el-icon>
     </el-button> -->
+    <!-- <el-button v-if="circleFlag" icon="Download" type="info" :size="size" circle @click="downloadFile"
+                   :loading="loading"></el-button> -->
+
     <div v-if="roundFlag" @click="downloadFile" :loading="loading">
       下载<el-icon class="el-icon--right"> <Download /> </el-icon>
     </div>
-    <!-- <el-button v-if="circleFlag" icon="Download" type="info" :size="size" circle @click="downloadFile"
-                   :loading="loading"></el-button> -->
+
     <div
       v-if="circleFlag"
       @click="downloadFile"

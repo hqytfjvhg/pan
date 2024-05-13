@@ -2,12 +2,19 @@
   <div>
     <div class="share-button-content">
       <div class="cancel-button-content">
-        <el-button type="danger" size="default" round @click="cancelShares">
+        <!-- <el-button type="danger" size="default" round @click="cancelShares">
           取消分享
           <el-icon class="el-icon--right">
             <SwitchButton />
           </el-icon>
-        </el-button>
+        </el-button> -->
+        <div class="button-group">
+          <div @click="cancelShares">
+            取消分享<el-icon class="el-icon--right">
+              <SwitchButton />
+            </el-icon>
+          </div>
+        </div>
       </div>
     </div>
     <div class="share-list-content">
@@ -39,7 +46,22 @@
               <span style="cursor: pointer">{{ scope.row.shareName }}</span>
             </div>
             <div class="share-operation-content">
-              <el-tooltip
+              <el-dropdown ref="dropdownRef" trigger="click">
+                <span class="el-dropdown-link">
+                  <el-icon><MoreFilled /></el-icon>
+                </span>
+                <template #dropdown>
+                  <el-dropdown-menu>
+                    <el-dropdown-item @click="copy(scope.row)">
+                      <div>复制链接</div>
+                    </el-dropdown-item>
+                    <el-dropdown-item @click="cancelShare(scope.row)">
+                      <div>取消分享</div>
+                    </el-dropdown-item></el-dropdown-menu
+                  ></template
+                ></el-dropdown
+              >
+              <!-- <el-tooltip
                 class="item"
                 effect="light"
                 content="复制链接"
@@ -68,7 +90,7 @@
                   icon="SwitchButton"
                 >
                 </el-button>
-              </el-tooltip>
+              </el-tooltip> -->
             </div>
           </template>
         </el-table-column>
@@ -124,7 +146,7 @@ const { toClipboard } = useClipboard();
 const fileStore = useFileStore();
 
 const tableData = ref([]);
-const tableHeight = ref(window.innerHeight - 200);
+const tableHeight = ref(window.innerHeight - 60);
 const multipleSelection = ref([]);
 const tableLoading = ref(true);
 
@@ -241,7 +263,7 @@ const copy = async (row) => {
 .share-operation-content {
   display: none;
   position: absolute;
-  right: 200px;
-  top: 8px;
+  right: 0px;
+  top: 30%;
 }
 </style>

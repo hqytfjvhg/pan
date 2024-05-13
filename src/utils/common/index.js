@@ -5,6 +5,17 @@
 "use strict";
 
 import { getToken } from "@/utils/cookie";
+import txtIcon from "@/assets/imgs/txt.png";
+import pdfIcon from "@/assets/imgs/pdf.png";
+import pptIcon from "@/assets/imgs/ppt.png";
+import excelIcon from "@/assets/imgs/excel.png";
+import docIcon from "@/assets/imgs/doc.png";
+import imgIcon from "@/assets/imgs/img.png";
+import mp3Icon from "@/assets/imgs/mp3.png";
+import mp4Icon from "@/assets/imgs/mp4.png";
+import codeIcon from "@/assets/imgs/code.png";
+import zipIcon from "@/assets/imgs/zip.png";
+import folderIcon from "@/assets/imgs/folder1.png";
 
 let panUtil = {
   COMMON_SEPARATOR: "__,__",
@@ -85,7 +96,9 @@ let panUtil = {
     let parentDiv = dom.firstElementChild;
     if (parentDiv && parentDiv.classList.contains("el-tooltip")) {
       let div = parentDiv.lastElementChild;
-      div.style.display = "inline-block";
+      // div.style.display = "inline-block";
+      div.style.display = "flex";
+      // div.style["align-items"] = "center";
     }
   },
   //鼠标移出不显示
@@ -97,51 +110,53 @@ let panUtil = {
     }
   },
   getFileFontElement(type) {
-    let tagStr = "fa fa-file";
+    let tagStr = folderIcon;
     switch (type) {
       case 0:
         // tagStr = "fa fa-folder-o";
-        tagStr = "folder";
+        tagStr = folderIcon;
         break;
       case 2:
         // tagStr = "fa fa-file-archive-o";
-        tagStr = "src/assets/imgs/zip.png";
+        tagStr = zipIcon;
         break;
       case 3:
         // tagStr = "fa fa-file-excel-o";
-        tagStr = "src/assets/imgs/excel.png";
+        tagStr = excelIcon;
+        // console.log(tagStr);
         break;
       case 4:
         // tagStr = "fa fa-file-word-o";
-        tagStr = "src/assets/imgs/doc.png";
+        tagStr = docIcon;
         break;
       case 5:
         // tagStr = "fa fa-file-pdf-o";
-        tagStr = "src/assets/imgs/pdf.png";
+        // tagStr = "static/layui/images/pdf.png";
+        tagStr = pdfIcon;
         break;
       case 6:
         // tagStr = "fa fa-file-text-o";
-        tagStr = "src/assets/imgs/txt.png";
+        tagStr = txtIcon;
         break;
       case 7:
         // tagStr = "fa fa-file-image-o";
-        tagStr = "src/assets/imgs/img.png";
+        tagStr = imgIcon;
         break;
       case 8:
         // tagStr = "fa fa-file-audio-o";
-        tagStr = "src/assets/imgs/mp3.png";
+        tagStr = mp3Icon;
         break;
       case 9:
         // tagStr = "fa fa-file-video-o";
-        tagStr = "src/assets/imgs/mp4.png";
+        tagStr = mp4Icon;
         break;
       case 10:
         // tagStr = "fa fa-file-powerpoint-o";
-        tagStr = "src/assets/imgs/ppt.png";
+        tagStr = pptIcon;
         break;
       case 11:
         // tagStr = "fa fa-file-code-o";
-        tagStr = "src/assets/imgs/code.png";
+        tagStr = codeIcon;
         break;
       default:
         break;
@@ -170,8 +185,9 @@ let panUtil = {
     );
   },
   getUrlPrefix() {
-    return "http://39.108.113.174:8082";
-    // return "http://192.168.1.142:8082";
+    // return "http://39.108.113.174:8082";
+    return "http://192.168.1.170:8082";
+    // return "http://192.168.154.83:8082";
   },
   //文件分片大小
   getChunkSize() {

@@ -807,7 +807,7 @@ onMounted(() => {
   min-width: 1103px;
   background: #f7f7f7;
   transition: background 1s ease;
-  font: 12px/1.5 "Microsoft YaHei", arial, SimSun, "宋体";
+  /* font: 12px/1.5 "Microsoft YaHei", arial, SimSun, "宋体"; */
   width: 100%;
   height: 100%;
 }

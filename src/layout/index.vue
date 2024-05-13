@@ -5,6 +5,7 @@
     <pan-sider />
     <pan-app-main />
     <pan-footer />
+    <pan-notify />
   </div>
 </template>
 
@@ -14,6 +15,7 @@ import PanNavbar from "@/components/navbar/index.vue";
 import PanAppMain from "@/components/app-main/index.vue";
 import PanFooter from "@/components/footer/index.vue";
 import PanSider from "@/components/sider/index.vue";
+import PanNotify from "@/components/notification/index.vue";
 </script>
 
 <style scoped>
@@ -27,7 +29,7 @@ import PanSider from "@/components/sider/index.vue";
   min-width: 1103px;
   background: #f7f7f7;
   transition: background 1s ease;
-  font: 12px/1.5 "Microsoft YaHei", arial, SimSun, "宋体";
+  /* font: 12px/1.5 "Microsoft YaHei", arial, SimSun, "宋体"; */
 }
 
 div {

@@ -108,6 +108,45 @@ let fileService = {
       .then((res) => resolve(res))
       .catch((err) => reject(err));
   },
+  //第一次识别文件
+  firstIdentify: function (params, resolve, reject) {
+    http({
+      url: "/file/voiceRecognize",
+      //  +
+      // data.encFileId +
+      // "&realFileId=" +
+      // data.realFileId +
+      // "&forcedRefresh=" +
+      // data.forcedRefresh,
+      params: params,
+      method: "get",
+    })
+      .then((res) => resolve(res))
+      .catch((err) => reject(err));
+  },
+  //下载到邮箱
+  downVoiceToEamil: function (data, resolve, reject) {
+    http({
+      url:
+        "/file/downloadRecognizeToEmail?encFileId=" +
+        data.encFileId +
+        "&realFileId=" +
+        data.realFileId,
+      method: "get",
+    })
+      .then((res) => resolve(res))
+      .catch((err) => reject(err));
+  },
+  //识别结果下载到浏览器
+  downVoice: function (params, resolve, reject) {
+    http({
+      url: "/file/downRecognizeToBrowser",
+      params: params,
+      method: "get",
+    })
+      .then((res) => resolve(res))
+      .catch((err) => reject(err));
+  },
 };
 
 export default fileService;

@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="recycle-button-content">
-      <div class="restore-button-content">
+      <!-- <div class="restore-button-content">
         <el-button type="success" size="default" round @click="restoreRecycle">
           还原
           <el-icon class="el-icon--right">
@@ -16,6 +16,20 @@
             <Delete />
           </el-icon>
         </el-button>
+      </div> -->
+      <div class="button-group">
+        <div @click="restoreRecycle" class="restore-button-content">
+          还原
+          <el-icon class="el-icon--right">
+            <RefreshLeft />
+          </el-icon>
+        </div>
+        <div @click="cleanRecycle" class="clean-button-content">
+          清空回收站
+          <el-icon class="el-icon--right">
+            <Delete />
+          </el-icon>
+        </div>
       </div>
     </div>
     <div class="recycle-file-list-content">
@@ -47,7 +61,22 @@
               <span style="cursor: pointer">{{ scope.row.filename }}</span>
             </div>
             <div class="file-operation-content">
-              <el-tooltip
+              <el-dropdown ref="dropdownRef" trigger="click">
+                <span class="el-dropdown-link">
+                  <el-icon><MoreFilled /></el-icon>
+                </span>
+                <template #dropdown>
+                  <el-dropdown-menu>
+                    <el-dropdown-item @click="restoreOneRecycleFile(scope.row)">
+                      <div>还原</div>
+                    </el-dropdown-item>
+                    <el-dropdown-item @click="deleteOneRecycleFile(scope.row)">
+                      <div>彻底删除</div>
+                    </el-dropdown-item></el-dropdown-menu
+                  ></template
+                ></el-dropdown
+              >
+              <!-- <el-tooltip
                 class="item"
                 effect="light"
                 content="还原"
@@ -76,7 +105,7 @@
                   @click="deleteOneRecycleFile(scope.row)"
                 >
                 </el-button>
-              </el-tooltip>
+              </el-tooltip> -->
             </div>
           </template>
         </el-table-column>
@@ -220,16 +249,19 @@ const deleteOneRecycleFile = (row) => {
 <style scoped>
 .recycle-button-content {
   display: inline-block;
-}
-
-.recycle-button-content .restore-button-content {
   margin: 20px 0 0 30px;
 }
 
+.recycle-button-content .restore-button-content {
+  /* margin: 20px 0 0 30px; */
+  margin-right: 10px;
+}
+
 .recycle-button-content .clean-button-content {
-  position: absolute;
+  /* position: absolute;
   top: 20px;
-  right: 30px;
+  right: 30px; */
+  margin-right: 10px;
 }
 
 .recycle-file-list-content {
@@ -241,7 +273,7 @@ const deleteOneRecycleFile = (row) => {
 .file-operation-content {
   display: none;
   position: absolute;
-  right: 100px;
-  top: 8px;
+  right: 0px;
+  top: 30%;
 }
 </style>

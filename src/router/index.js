@@ -50,6 +50,11 @@ const router = createRouter({
           name: "Videos",
           component: () => import("@/views/list-page/video/index.vue"),
         },
+        {
+          path: "/user",
+          name: "User",
+          component: () => import("@/views/user/index.vue"),
+        },
       ],
     },
     {

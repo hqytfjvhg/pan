@@ -4,7 +4,7 @@
     <div class="pan-nav-sidebar">
       <div class="sider-img">
         <img
-          src="src/assets/imgs/logo.gif"
+          src="@/assets/imgs/logo.gif"
           alt=""
           style="height: 40px; width: 40px; margin: 12px auto 32px auto"
         />
@@ -26,7 +26,7 @@
           @click="changeSider('home')"
         >
           <img
-            src="src/assets/imgs/home.png"
+            src="@/assets/imgs/home.png"
             alt=""
             style="height: 26px; width: 26px"
           />
@@ -42,7 +42,7 @@
           @click="changeSider('apply')"
         >
           <img
-            src="src/assets/imgs/apply.png"
+            src="@/assets/imgs/apply.png"
             alt=""
             style="height: 26px; width: 26px"
           />
@@ -59,21 +59,24 @@
         >
           <template #reference>
             <img
-              src="src/assets/imgs/about.png"
+              src="@/assets/imgs/about.png"
               alt=""
               style="height: 40px; width: 40px"
           /></template>
           <template #default>
             <div class="popover-conent">
               <img
-                src="src/assets/imgs/about.png"
+                src="@/assets/imgs/about.png"
                 alt=""
                 style="height: 64px; width: 64px; margin-bottom: 12px"
               />
               <br />
 
               <span>{{ username }}</span>
-              <p>该用户未设置简介</p>
+              <!-- <p>该用户未设置简介</p> -->
+              <RouterLink to="/user"
+                ><el-button>个人中心</el-button></RouterLink
+              >
               <el-button @click="changePasswordDialogVisible = true"
                 >修改密码</el-button
               ><br />
@@ -83,7 +86,8 @@
         </el-popover>
       </div>
     </div>
-
+    <!-- 需要先引用过来，再用changePasswordDialogVisible来判断显示 -->
+    <pan-user-info />
     <!-- <div class="pan-nav-content">
       <ul class="pan-nav-file" v-if="siderActive === 'home'">
         <li class="pan-nav-file-all">
@@ -193,10 +197,11 @@ import { clearToken } from "@/utils/cookie";
 import { useBreadcrumbStore } from "@/stores/breadcrumb";
 import { useFileStore } from "@/stores/file";
 import { useTaskStore } from "@/stores/task";
+import PanUserInfo from "@/components/user-info/index.vue";
 
 const userStore = useUserStore();
 const { username, changePasswordDialogVisible } = storeToRefs(userStore);
-
+// const { setUserPaw } = userStore;
 const store = useNavbarStore();
 const route = useRoute();
 
@@ -217,6 +222,12 @@ const handleTabClick = (tab, event) => {
     showAllDoc.value = false;
   }
 };
+
+//打开修改密码的弹窗
+// const changePassword = () => {
+//   setUserPaw(true);
+//   console.log(changePasswordDialogVisible);
+// };
 
 //退出登录
 const doExit = () => {

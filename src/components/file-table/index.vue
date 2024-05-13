@@ -9,7 +9,7 @@
       @selection-change="handleSelectionChange"
       @cell-mouse-enter="showOperation"
       @cell-mouse-leave="hiddenOperation"
-      @cell-contextmenu="handleCellContextmenu"
+      @row-contextmenu="handleCellContextmenu"
       :row-style="rowStyle"
     >
       <el-table-column type="selection" width="55"> </el-table-column>
@@ -37,9 +37,22 @@
           </div>
           <!-- 鼠标放上去显示操作列 -->
           <div class="file-operation-content">
+            <first-identify-button
+              size="small"
+              circle-flag
+              :item="scope.row"
+              v-if="scope.row.download !== 0"
+            />
+            <download-voice-button
+              size="small"
+              circle-flag
+              :item="scope.row"
+              v-if="scope.row.download == 1"
+            />
             <el-dropdown ref="dropdownRef" trigger="click">
               <span class="el-dropdown-link">
-                <el-icon><MoreFilled /></el-icon>
+                <!-- <el-icon><MoreFilled /></el-icon> -->
+                <el-button type="primary" size="small" round>更多</el-button>
               </span>
               <template #dropdown>
                 <el-dropdown-menu>
@@ -70,10 +83,50 @@
                       :item="scope.row"
                     />
                   </el-dropdown-item>
-
+                  <!-- <el-dropdown-item divided v-if="scope.row.download !== 0">
+                    <first-identify-button
+                      size="small"
+                      circle-flag
+                      :item="scope.row"
+                    />
+                  </el-dropdown-item> -->
+                  <el-dropdown-item v-if="scope.row.download == 1" divided>
+                    <reidentify-button
+                      size="small"
+                      circle-flag
+                      :item="scope.row"
+                    />
+                  </el-dropdown-item>
+                  <!-- <el-dropdown-item v-if="scope.row.download == 1">
+                    <download-voice-button
+                      size="small"
+                      circle-flag
+                      :item="scope.row"
+                    />
+                  </el-dropdown-item> -->
                   <el-dropdown-item divided>
                     <delete-button size="small" circle-flag :item="scope.row"
                   /></el-dropdown-item>
+                </el-dropdown-menu>
+              </template>
+            </el-dropdown>
+            <!-- 隐藏的下拉菜单，通过v-show控制其显示 -->
+            <el-dropdown
+              ref="contextMenu"
+              trigger="contextmenu"
+              v-if="contextMenuVisible"
+              @command="handleCommand"
+              @visible-change="open"
+            >
+              <span class="el-dropdown-link">
+                <el-icon class="el-icon--right">
+                  <arrow-down />
+                </el-icon>
+              </span>
+              <template #dropdown>
+                <el-dropdown-menu>
+                  <el-dropdown-item command="edit">编辑</el-dropdown-item>
+                  <el-dropdown-item command="delete">删除</el-dropdown-item>
                 </el-dropdown-menu>
               </template>
             </el-dropdown>
@@ -170,14 +223,14 @@
           <el-dropdown-menu>
             <el-dropdown-item
               ><img
-                src="src/assets/imgs/upload.png"
+                src="@/assets/imgs/upload.png"
                 style="width: 20px; height: 20px; margin-right: 10px"
               />
               <upload-button size="default" circle-flag />
             </el-dropdown-item>
             <el-dropdown-item
               ><img
-                src="src/assets/imgs/newDoc.png"
+                src="@/assets/imgs/newDoc.png"
                 alt=""
                 style="width: 20px; height: 20px; margin-right: 10px"
               />
@@ -199,7 +252,10 @@ import TransferButton from "@/components/buttons/transfer-button/index.vue";
 import ShareButton from "@/components/buttons/share-button/index.vue";
 import UploadButton from "@/components/buttons/upload-button/index.vue";
 import CreateFolderButton from "@/components/buttons/create-folder-button/index.vue";
-import DownloadIdentifyButton from "@/components/buttons/download-identify-button/index.vue";
+
+import FirstIdentifyButton from "@/components/buttons/first-identify-button/index.vue";
+import ReidentifyButton from "@/components/buttons/reidentify-button/index.vue";
+import DownloadVoiceButton from "@/components/buttons/download-voice-button/index.vue";
 
 import fileService from "@/api/file";
 import panUtil from "@/utils/common";
@@ -212,6 +268,7 @@ import { ElMessage } from "element-plus";
 import { useRouter } from "vue-router";
 import ImageViewer from "@luohc92/vue3-image-viewer";
 import "@luohc92/vue3-image-viewer/dist/style.css";
+// import  { DropdownInstance } from "element-plus"
 
 const router = useRouter();
 
@@ -238,20 +295,36 @@ const rowStyle = ({ row }) => {
   return {};
 };
 const tableRef = ref(null);
-// const dropdownVisible = ref(false);
-//表格右键
-// const handleCellContextmenu = (event, row, column, cell) => {
-//   document.oncontextmenu = (e) => {
-//     e.preventDefault();
-//   };
-//   console.log(dropdownVisible);
-//   // event.preventDefault(); // 阻止默认的右键菜单
-//   // document.oncontextmenu = false;
-//   dropdownVisible.value = true;
-// };
-// const handleCommand = (command) => {
-//   dropdownVisible.value = false; // 处理完命令后隐藏下拉菜单
-// };
+const contextMenuVisible = ref(false);
+const contextMenu = ref(null);
+// 表格右键;
+const handleCellContextmenu = (row, column, event) => {
+  console.log(row, column, event);
+  // contextMenuVisible.value = true;
+  event.preventDefault(); // 阻止默认的右键菜单
+  open();
+  // const menuPosition = {
+  //   x: event.clientX,
+  //   y: event.clientY,
+  // };
+  // this.$refs.contextMenu.updatePopperOptions({
+  //   gpuAcceleration: false,
+  //   placement: "right-start",
+  //   modifiers: [{ name: "offset", options: { offset: [0, 10] } }],
+  // });
+  // this.$refs.contextMenu.showPopper();
+  // document.oncontextmenu = false;
+  // dropdownVisible.value = true;
+};
+const handleCommand = (command) => {
+  console.log(`执行了命令: ${command}`);
+  contextMenuVisible.value = false; // 处理完命令后隐藏下拉菜单
+};
+const open = () => {
+  contextMenu.value.handleOpen();
+  contextMenuVisible.value = true;
+  return true;
+};
 
 //鼠标移入当前行
 const showOperation = (row, column, cell, event) => {
@@ -374,8 +447,12 @@ const showCode = (row) => {
 };
 
 const getFileFontElement = (type) => {
+  // return import(
+  //   /* @vite-ignore */ `@/assets/imgs/${panUtil.getFileFontElement(type)}`
+  // );
   return panUtil.getFileFontElement(type);
 };
+
 //判断文件类型
 const clickFilename = (row) => {
   switch (row.fileType) {
@@ -421,12 +498,17 @@ onMounted(() => {
   margin-top: 20px;
   padding: 0 10px;
 }
-
+.file-name-content {
+  width: fit-content;
+}
 .file-operation-content {
   display: none;
+  width: 250px;
   position: absolute;
   right: 0px;
-  top: 30%;
+  top: 20%;
+  align-items: center;
+  justify-content: space-around;
 }
 .upload {
   position: fixed;

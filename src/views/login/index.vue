@@ -58,6 +58,22 @@
               @keyup.enter="doLogin"
               v-model="loginForm.username"
               ref="usernameEl"
+              v-if="login"
+            />
+            <input
+              type="text"
+              placeholder="邮箱"
+              @keyup.enter="doLogin"
+              v-model="emailForm.email"
+              ref="emailEl"
+              v-if="!login"
+            />
+            <input
+              type="button"
+              :value="emailText"
+              v-if="!login"
+              class="email-code"
+              @click="getEmailCode"
             />
           </div>
           <div class="input-field">
@@ -67,6 +83,14 @@
               placeholder="密码"
               @keyup.enter="doLogin"
               v-model="loginForm.password"
+              v-if="login"
+            />
+            <input
+              type="text"
+              placeholder="验证码"
+              @keyup.enter="doLogin"
+              v-model="emailForm.code"
+              v-if="!login"
             />
           </div>
 
@@ -83,9 +107,10 @@
           >
           <p class="social-text">通过其他方式</p>
           <div class="social-media">
-            <a href="#" class="social-icon">
-              <i class="fa fa-qq"></i>
-            </a>
+            <el-tooltip content="QQ邮箱登录" placement="bottom" effect="drak">
+              <a href="#" class="social-icon" @click="goEmail">
+                <i class="fa fa-qq"></i> </a
+            ></el-tooltip>
             <a href="#" class="social-icon">
               <i class="fa fa-weixin"></i>
             </a>
@@ -161,9 +186,7 @@
 
           <p class="social-text">通过其他方式</p>
           <div class="social-media">
-            <a href="#" class="social-icon">
-              <i class="fa fa-qq"></i>
-            </a>
+            <a href="#" class="social-icon"> <i class="fa fa-qq"></i> </a>
             <a href="#" class="social-icon">
               <i class="fa fa-weixin"></i>
             </a>
@@ -215,20 +238,12 @@ import { useRouter } from "vue-router";
 import panUtil from "@/utils/common";
 import { ElMessage } from "element-plus";
 import userService from "@/api/user";
-import { setToken } from "@/utils/cookie";
+import { setToken, setUserInfo } from "@/utils/cookie";
 import { useFileStore } from "@/stores/file";
 import { useUserStore } from "@/stores/user";
 import "@/assets/css/loginRegister.css";
 
 const router = useRouter();
-
-const loading = ref(false);
-
-const loginForm = reactive({
-  username: "",
-  password: "",
-});
-
 //向store存储信息
 const fileStore = useFileStore();
 const userStore = useUserStore();
@@ -236,6 +251,65 @@ const userStore = useUserStore();
 //fileStore先导出方法，直接commit
 const { setParentId, setDefaultParentId, setDefaultParentFilename } = fileStore;
 const { setUsername } = userStore;
+
+const loading = ref(false);
+
+const login = ref(true);
+
+const loginForm = reactive({
+  username: "",
+  password: "",
+});
+
+const emailForm = reactive({
+  email: "",
+  code: "",
+});
+const goEmail = () => {
+  login.value = false;
+};
+//判空函数
+const validateForm = (formData) => {
+  for (const key in formData) {
+    if (formData.hasOwnProperty(key) && !formData[key]) {
+      ElMessage.error("邮箱不能为空");
+      return false; // 发现空值，立即返回false表示验证未通过
+    }
+  }
+  return true;
+};
+
+const emailText = ref("获取邮箱验证码");
+const time = ref(59);
+//获取邮箱验证码
+const getEmailCode = () => {
+  if (
+    !validateForm({ email: emailForm.email }) ||
+    emailText.value != "获取邮箱验证码"
+  ) {
+    return; // 如果验证未通过，直接返回不执行后续操作
+  }
+  userService.useEmailLogin(
+    { email: emailForm.email },
+    () => {
+      ElMessage.success("发送成功");
+      let timer = setInterval(function () {
+        if (time.value > 1) {
+          time.value--;
+          emailText.value = `${time.value}s 后重新获取`;
+        } else {
+          clearInterval(timer);
+          emailText.value = "获取邮箱验证码";
+          time.value = 59;
+        }
+      }, 1000);
+      // emailText.value = "发送成功";
+    },
+    (res) => {
+      ElMessage.error(res.message);
+    }
+  );
+};
 
 const usernameEl = ref(null);
 onMounted(() => {
@@ -255,32 +329,47 @@ onMounted(() => {
 });
 
 const doLogin = () => {
-  if (checkLoginForm()) {
-    // console.log(loginForm);
-    loading.value = true;
-    //请求
-    userService.login(
-      //传参
-      loginForm,
-      //返回结果
+  // console.log(loginForm);
+  loading.value = true;
+  let data = null;
+  if (login.value) {
+    if (checkLoginForm()) {
+      //请求
+      userService.login(
+        //传参
+        loginForm,
+        //返回结果
+        (res) => {
+          saveUserData(res);
+          // console.log(11111);
+          // //在cookie存token
+          // setToken(res.data.token);
+          // // setToken(res.data);
+          // userService.info(
+          //   (res) => {
+          //     setParentId(res.data.rootFileId);
+          //     setDefaultParentId(res.data.rootFileId);
+          //     setDefaultParentFilename(res.data.rootFilename);
+          //     setUsername(res.data.username);
+          //     router.push({ name: "Index" });
+          //   },
+          //   (res) => {
+          //     ElMessage.error(res.message);
+          //     console.log(res.message);
+          //   }
+          // );
+        },
+        (res) => {
+          ElMessage.error(res.message);
+          loading.value = false;
+        }
+      );
+    }
+  } else {
+    userService.loginByEmail(
+      emailForm,
       (res) => {
-        // console.log(11111);
-        //在cookie存token
-        setToken(res.data.token);
-        // setToken(res.data);
-        userService.info(
-          (res) => {
-            setParentId(res.data.rootFileId);
-            setDefaultParentId(res.data.rootFileId);
-            setDefaultParentFilename(res.data.rootFilename);
-            setUsername(res.data.username);
-            router.push({ name: "Index" });
-          },
-          (res) => {
-            ElMessage.error(res.message);
-            console.log(res.message);
-          }
-        );
+        saveUserData(res);
       },
       (res) => {
         ElMessage.error(res.message);
@@ -288,6 +377,27 @@ const doLogin = () => {
       }
     );
   }
+};
+
+const saveUserData = (res) => {
+  //在cookie存token
+  setToken(res.data.token);
+  setUserInfo(res.data);
+  // setUserInfo(res.data);
+  // setToken(res.data);
+  userService.info(
+    (res) => {
+      setParentId(res.data.rootFileId);
+      setDefaultParentId(res.data.rootFileId);
+      setDefaultParentFilename(res.data.rootFilename);
+      setUsername(res.data.username);
+      router.push({ name: "Index" });
+    },
+    (res) => {
+      ElMessage.error(res.message);
+      console.log(res.message);
+    }
+  );
 };
 
 const goForget = () => {
@@ -370,6 +480,11 @@ const checkRegisterForm = () => {
 </script>
 
 <style scoped>
+.email-code {
+  background-color: #d2d2d2;
+  border-radius: 10px;
+  height: 35px;
+}
 /* *,
 *:before,
 *:after {

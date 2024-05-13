@@ -17,7 +17,7 @@
     >
       <el-button type="primary" >上传</el-button>
     </el-upload> -->
-    <el-button
+    <!-- <el-button
       v-if="roundFlag"
       type="primary"
       id="uploadButton"
@@ -29,7 +29,7 @@
       <el-icon class="el-icon--right">
         <Upload />
       </el-icon>
-    </el-button>
+    </el-button> -->
 
     <!-- <el-button
       v-if="circleFlag"
@@ -38,6 +38,12 @@
       id="uploadButton"
       circle
     ></el-button> -->
+    <div v-if="roundFlag" @click="uploadDialogVisible = true">
+      上传
+      <el-icon class="el-icon--right">
+        <Upload />
+      </el-icon>
+    </div>
     <div
       v-if="circleFlag"
       id="uploadButton"
@@ -101,12 +107,14 @@ const { paramParentId } = storeToRefs(fileStore);
 const uploadDialogVisible = ref(false);
 
 // 详细文档地址：https://github.com/simple-uploader/Uploader/blob/develop/README_zh-CN.md#%E9%85%8D%E7%BD%AE
+//上传文件的参数
 const fileOptions = {
   target: function (file, chunk) {
     if (panUtil.getChunkUploadSwitch()) {
       //文件切片上传
       return panUtil.getUrlPrefix() + "/file/chunk-upload";
     }
+    //文件直接上传
     return panUtil.getUrlPrefix() + "/file/upload";
   },
   singleFile: false,
@@ -149,7 +157,7 @@ const fileOptions = {
 let uploader = undefined;
 const assignFlag = ref(false);
 
-//打开弹窗的回调
+//打开上传文件弹窗的回调
 const rebindUploader = () => {
   if (uploader && !uploader.support) {
     ElMessage.error("本浏览器不支持simple-uploader，请更换浏览器重试");
@@ -242,6 +250,7 @@ const filesAdded = (files, fileList, event) => {
   return true;
 };
 
+//更新文件上传进度条
 const uploadProgress = (rootFile, file, chunk) => {
   let uploadTaskItem = taskStore.getUploadTask(file.name);
   //文件是否正在上传
@@ -321,6 +330,7 @@ const fileUploaded = (rootFile, file, message, chunk) => {
   if (res.code === 0) {
     if (res.data) {
       if (res.data.mergeFlag) {
+        //分片
         doMerge(file);
       } else if (
         res.data.uploadedChunks &&
@@ -332,11 +342,13 @@ const fileUploaded = (rootFile, file, message, chunk) => {
       ElMessage.success("文件：" + file.name + " 上传完成");
       uploader.removeFile(file);
       fileStore.loadFileList();
+      //持续更新文件上传的状态
       taskStore.updateStatus({
         filename: file.name,
         status: panUtil.fileStatus.SUCCESS.code,
         statusText: panUtil.fileStatus.SUCCESS.text,
       });
+      //上传文件任务列表移除
       taskStore.remove(file.name);
       if (uploader.files.length === 0) {
         taskStore.updateViewFlag(false);

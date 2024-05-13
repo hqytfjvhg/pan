@@ -1,8 +1,6 @@
 <template>
   <div class="pan-main-operating-content">
     <div class="pan-main-button-content">
-      <!-- <upload-button v-if="uploadButtonFlag" size="default" round-flag/> -->
-      <!-- <create-folder-button v-if="createFolderButtonFlag" size="default" round-flag/> -->
       <!-- <download-button v-if="downloadButtonFlag" size="default" round-flag /> -->
       <!-- <delete-button v-if="deleteButtonFlag" size="default" round-flag /> -->
       <!-- <rename-button v-if="renameButtonFlag" size="default" round-flag /> -->
@@ -10,6 +8,12 @@
       <!-- <copy-button v-if="copyButtonFlag" size="default" round-flag /> -->
       <!-- <transfer-button v-if="transferButtonFlag" size="default" round-flag /> -->
       <div class="button-group">
+        <upload-button v-if="uploadButtonFlag" size="default" round-flag />
+        <create-folder-button
+          v-if="createFolderButtonFlag"
+          size="default"
+          round-flag
+        />
         <download-button v-if="downloadButtonFlag" size="default" round-flag />
         <delete-button v-if="deleteButtonFlag" size="default" round-flag />
         <rename-button v-if="renameButtonFlag" size="default" round-flag />
@@ -26,8 +30,8 @@ const props = defineProps({
   buttonArray: Array,
 });
 
-// import UploadButton from '@/components/buttons/upload-button/index.vue'
-// import CreateFolderButton from '@/components/buttons/create-folder-button/index.vue'
+import UploadButton from "@/components/buttons/upload-button/index.vue";
+import CreateFolderButton from "@/components/buttons/create-folder-button/index.vue";
 import DownloadButton from "@/components/buttons/download-button/index.vue";
 import DeleteButton from "@/components/buttons/delete-button/index.vue";
 import RenameButton from "@/components/buttons/rename-button/index.vue";
@@ -106,6 +110,7 @@ onMounted(() => {
   display: flex;
   align-items: center;
   height: 32px;
+  cursor: pointer;
 }
 .button-group div {
   border-right: #626aef 1px solid;
