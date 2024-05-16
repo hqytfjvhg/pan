@@ -37,96 +37,51 @@
           </div>
           <!-- 鼠标放上去显示操作列 -->
           <div class="file-operation-content">
-            <first-identify-button
-              size="small"
-              circle-flag
-              :item="scope.row"
-              v-if="scope.row.download !== 0"
-            />
-            <download-voice-button
-              size="small"
-              circle-flag
-              :item="scope.row"
-              v-if="scope.row.download == 1"
-            />
-            <el-dropdown ref="dropdownRef" trigger="click">
-              <span class="el-dropdown-link">
-                <!-- <el-icon><MoreFilled /></el-icon> -->
-                <el-button type="primary" size="small" round>更多</el-button>
-              </span>
+            <el-dropdown trigger="click">
+              <span
+                ><el-button type="primary" round size="small"
+                  >更多</el-button
+                ></span
+              >
               <template #dropdown>
                 <el-dropdown-menu>
                   <el-dropdown-item>
-                    <download-button size="small" circle-flag :item="scope.row"
+                    <download-button size="small" circle-flag :item="row"
                   /></el-dropdown-item>
                   <el-dropdown-item>
-                    <share-button size="small" circle-flag :item="scope.row"
+                    <share-button size="small" circle-flag :item="row"
                   /></el-dropdown-item>
-                  <!-- <el-dropdown-item disabled>音视频识别模块</el-dropdown-item>
-                  <el-dropdown-item>
-                    <DownloadIdentifyButton
-                      size="small"
-                      circle-flag
-                      :item="scope.row"
-                    />
-                  </el-dropdown-item> -->
                   <el-dropdown-item divided>
-                    <rename-button size="small" circle-flag :item="scope.row" />
+                    <rename-button size="small" circle-flag :item="row" />
                   </el-dropdown-item>
                   <el-dropdown-item>
-                    <copy-button size="small" circle-flag :item="scope.row"
+                    <copy-button size="small" circle-flag :item="row"
                   /></el-dropdown-item>
                   <el-dropdown-item
-                    ><transfer-button
-                      size="small"
-                      circle-flag
-                      :item="scope.row"
-                    />
+                    ><transfer-button size="small" circle-flag :item="row" />
                   </el-dropdown-item>
-                  <!-- <el-dropdown-item divided v-if="scope.row.download !== 0">
+                  <el-dropdown-item v-if="row.download !== 0" divided>
                     <first-identify-button
                       size="small"
                       circle-flag
-                      :item="scope.row"
-                    />
-                  </el-dropdown-item> -->
-                  <el-dropdown-item v-if="scope.row.download == 1" divided>
-                    <reidentify-button
-                      size="small"
-                      circle-flag
-                      :item="scope.row"
+                      :item="row"
                     />
                   </el-dropdown-item>
-                  <!-- <el-dropdown-item v-if="scope.row.download == 1">
+
+                  <el-dropdown-item v-if="row.download == 1">
+                    <reidentify-button size="small" circle-flag :item="row" />
+                  </el-dropdown-item>
+                  <el-dropdown-item v-if="row.download == 1">
                     <download-voice-button
                       size="small"
                       circle-flag
-                      :item="scope.row"
+                      :item="row"
                     />
-                  </el-dropdown-item> -->
+                  </el-dropdown-item>
+
                   <el-dropdown-item divided>
-                    <delete-button size="small" circle-flag :item="scope.row"
+                    <delete-button size="small" circle-flag :item="row"
                   /></el-dropdown-item>
-                </el-dropdown-menu>
-              </template>
-            </el-dropdown>
-            <!-- 隐藏的下拉菜单，通过v-show控制其显示 -->
-            <el-dropdown
-              ref="contextMenu"
-              trigger="contextmenu"
-              v-if="contextMenuVisible"
-              @command="handleCommand"
-              @visible-change="open"
-            >
-              <span class="el-dropdown-link">
-                <el-icon class="el-icon--right">
-                  <arrow-down />
-                </el-icon>
-              </span>
-              <template #dropdown>
-                <el-dropdown-menu>
-                  <el-dropdown-item command="edit">编辑</el-dropdown-item>
-                  <el-dropdown-item command="delete">删除</el-dropdown-item>
                 </el-dropdown-menu>
               </template>
             </el-dropdown>
@@ -211,6 +166,7 @@
       >
       </el-table-column>
     </el-table>
+    <!-- 上传文件及新建文件夹 -->
     <div class="upload">
       <el-dropdown trigger="click">
         <el-button
@@ -240,6 +196,51 @@
         </template>
       </el-dropdown>
     </div>
+    <el-dropdown
+      ref="contextMenu"
+      trigger="click"
+      class="dropdown-position dropdown"
+      :style="{
+        left: `${width}px`,
+        top: `${height}px`,
+        position: 'absolute',
+        zIndex: 999,
+      }"
+    >
+      <span></span>
+      <template #dropdown>
+        <el-dropdown-menu>
+          <el-dropdown-item>
+            <download-button size="small" circle-flag :item="row"
+          /></el-dropdown-item>
+          <el-dropdown-item>
+            <share-button size="small" circle-flag :item="row"
+          /></el-dropdown-item>
+          <el-dropdown-item divided>
+            <rename-button size="small" circle-flag :item="row" />
+          </el-dropdown-item>
+          <el-dropdown-item>
+            <copy-button size="small" circle-flag :item="row"
+          /></el-dropdown-item>
+          <el-dropdown-item
+            ><transfer-button size="small" circle-flag :item="row" />
+          </el-dropdown-item>
+          <el-dropdown-item v-if="row.download !== 0" divided>
+            <first-identify-button size="small" circle-flag :item="row" />
+          </el-dropdown-item>
+
+          <el-dropdown-item v-if="row.download == 1">
+            <reidentify-button size="small" circle-flag :item="row" />
+          </el-dropdown-item>
+          <el-dropdown-item v-if="row.download == 1">
+            <download-voice-button size="small" circle-flag :item="row" />
+          </el-dropdown-item>
+          <el-dropdown-item divided>
+            <delete-button size="small" circle-flag :item="row"
+          /></el-dropdown-item>
+        </el-dropdown-menu>
+      </template>
+    </el-dropdown>
   </div>
 </template>
 
@@ -259,7 +260,7 @@ import DownloadVoiceButton from "@/components/buttons/download-voice-button/inde
 
 import fileService from "@/api/file";
 import panUtil from "@/utils/common";
-import { onMounted, ref } from "vue";
+import { onMounted, reactive, ref } from "vue";
 //这里引入了就能直接使用file return的函数和数据
 import { useFileStore } from "@/stores/file";
 import { useBreadcrumbStore } from "@/stores/breadcrumb";
@@ -268,7 +269,6 @@ import { ElMessage } from "element-plus";
 import { useRouter } from "vue-router";
 import ImageViewer from "@luohc92/vue3-image-viewer";
 import "@luohc92/vue3-image-viewer/dist/style.css";
-// import  { DropdownInstance } from "element-plus"
 
 const router = useRouter();
 
@@ -296,34 +296,22 @@ const rowStyle = ({ row }) => {
 };
 const tableRef = ref(null);
 const contextMenuVisible = ref(false);
-const contextMenu = ref(null);
+
+const contextMenu = ref(false);
+const row = ref({});
+const width = ref(0);
+const height = ref(0);
+
 // 表格右键;
-const handleCellContextmenu = (row, column, event) => {
-  console.log(row, column, event);
-  // contextMenuVisible.value = true;
+const handleCellContextmenu = (rowInfo, column, event) => {
+  // console.log(event);
+  row.value = { ...rowInfo };
   event.preventDefault(); // 阻止默认的右键菜单
-  open();
-  // const menuPosition = {
-  //   x: event.clientX,
-  //   y: event.clientY,
-  // };
-  // this.$refs.contextMenu.updatePopperOptions({
-  //   gpuAcceleration: false,
-  //   placement: "right-start",
-  //   modifiers: [{ name: "offset", options: { offset: [0, 10] } }],
-  // });
-  // this.$refs.contextMenu.showPopper();
-  // document.oncontextmenu = false;
-  // dropdownVisible.value = true;
-};
-const handleCommand = (command) => {
-  console.log(`执行了命令: ${command}`);
-  contextMenuVisible.value = false; // 处理完命令后隐藏下拉菜单
-};
-const open = () => {
-  contextMenu.value.handleOpen();
+  let operartion = document.querySelector(".el-tooltip");
   contextMenuVisible.value = true;
-  return true;
+  contextMenu.value.handleOpen();
+  width.value = operartion.style.width.split("p")[0] - 150;
+  height.value = event.clientY;
 };
 
 //鼠标移入当前行
@@ -502,13 +490,21 @@ onMounted(() => {
   width: fit-content;
 }
 .file-operation-content {
-  display: none;
-  width: 250px;
+  /* display: none; */
+  display: flex;
+  width: 300px;
   position: absolute;
   right: 0px;
   top: 20%;
   align-items: center;
   justify-content: space-around;
+}
+.dropdown {
+  position: relative;
+}
+.dropdown-position {
+  position: absolute;
+  z-index: 999;
 }
 .upload {
   position: fixed;

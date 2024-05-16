@@ -3,16 +3,9 @@
     <div v-if="roundFlag" @click="downloadVoice" :loading="loading">
       下载识别结果
     </div>
-    <el-button
-      type="primary"
-      size="small"
-      round
-      v-if="circleFlag"
-      @click="downloadVoice"
-      :loading="loading"
-    >
+    <div v-if="circleFlag" @click="downloadVoice" :loading="loading">
       下载识别结果
-    </el-button>
+    </div>
   </div>
 </template>
 

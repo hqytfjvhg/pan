@@ -188,7 +188,7 @@ const validateForm = (formData) => {
 // console.log(getUserInfo());
 const cookieUserInfo = getUserInfo();
 const securityForm = reactive({
-  question: userInfo?.question,
+  question: cookieUserInfo?.question || "",
   answer: "",
 });
 
@@ -216,7 +216,7 @@ const doChangeSecurity = () => {
 
 //邮箱部分
 const emailForm = reactive({
-  email: userInfo.email,
+  email: cookieUserInfo?.email || "",
   code: "",
 });
 const emailText = ref("获取邮箱验证码");
@@ -281,5 +281,8 @@ const doChangeEmail = () => {
   max-width: 600px;
   height: 500px;
   margin-top: 20px;
+}
+:deep(.el-form) {
+  display: block;
 }
 </style>
