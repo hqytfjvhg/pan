@@ -186,9 +186,9 @@ let panUtil = {
   },
   getUrlPrefix() {
     // return "http://120.78.238.125:8082";
-    // return "http://39.108.113.174:8082";
-    return "http://192.168.1.170:8082";
-    // return "http://192.168.154.83:8082";
+    return "http://39.108.113.174:8082";
+    // return "http://192.168.1.142:8082";
+    // return "http://192.168.1.140:8082";
   },
   //文件分片大小
   getChunkSize() {

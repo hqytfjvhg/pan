@@ -46,41 +46,49 @@
               <template #dropdown>
                 <el-dropdown-menu>
                   <el-dropdown-item>
-                    <download-button size="small" circle-flag :item="row"
+                    <download-button size="small" circle-flag :item="scope.row"
                   /></el-dropdown-item>
                   <el-dropdown-item>
-                    <share-button size="small" circle-flag :item="row"
+                    <share-button size="small" circle-flag :item="scope.row"
                   /></el-dropdown-item>
                   <el-dropdown-item divided>
-                    <rename-button size="small" circle-flag :item="row" />
+                    <rename-button size="small" circle-flag :item="scope.row" />
                   </el-dropdown-item>
                   <el-dropdown-item>
-                    <copy-button size="small" circle-flag :item="row"
+                    <copy-button size="small" circle-flag :item="scope.row"
                   /></el-dropdown-item>
                   <el-dropdown-item
-                    ><transfer-button size="small" circle-flag :item="row" />
+                    ><transfer-button
+                      size="small"
+                      circle-flag
+                      :item="scope.row"
+                    />
                   </el-dropdown-item>
                   <el-dropdown-item v-if="row.download !== 0" divided>
                     <first-identify-button
                       size="small"
                       circle-flag
-                      :item="row"
+                      :item="scope.row"
                     />
                   </el-dropdown-item>
 
                   <el-dropdown-item v-if="row.download == 1">
-                    <reidentify-button size="small" circle-flag :item="row" />
+                    <reidentify-button
+                      size="small"
+                      circle-flag
+                      :item="scope.row"
+                    />
                   </el-dropdown-item>
                   <el-dropdown-item v-if="row.download == 1">
                     <download-voice-button
                       size="small"
                       circle-flag
-                      :item="row"
+                      :item="scope.row"
                     />
                   </el-dropdown-item>
 
                   <el-dropdown-item divided>
-                    <delete-button size="small" circle-flag :item="row"
+                    <delete-button size="small" circle-flag :item="scope.row"
                   /></el-dropdown-item>
                 </el-dropdown-menu>
               </template>
@@ -492,7 +500,7 @@ onMounted(() => {
 .file-operation-content {
   /* display: none; */
   display: flex;
-  width: 300px;
+  width: 100px;
   position: absolute;
   right: 0px;
   top: 20%;
